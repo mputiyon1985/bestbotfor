@@ -25,7 +25,8 @@ const NODES = [
 ]
 
 const BEFORE = new Date('2026-11-18T12:00:00.000Z')
-const ON_EXPIRY = new Date('2026-12-01T00:00:00.000Z')
+const ON_EXPIRY = new Date('2026-12-15T00:00:00.000Z')
+const PREVIOUS_EXPIRY = new Date('2026-12-01T00:00:00.000Z')
 const VULNERABLE_VERSIONS = ['2.3.2', '3.0.2', '4.0.6', '4.0.7', '4.0.8-rc.1']
 
 function devLock(extra: Lockfile['packages'] = {}): Lockfile {
@@ -134,7 +135,7 @@ describe('audit allowlist', () => {
     expect(ALLOWLIST).toEqual([
       {
         id: 'GHSA-fc5q-39xc-vjpf',
-        expires: '2026-12-01',
+        expires: '2026-12-15',
         reason: expect.stringContaining('picomatch'),
       },
     ])
@@ -151,7 +152,14 @@ describe('audit allowlist', () => {
     const result = evaluate(picomatchReport(), { now: ON_EXPIRY })
     expect(result.ok).toBe(false)
     expect(result.waived).toEqual([])
-    expect(result.failures.map((item) => item.reason).join('\n')).toContain('expired on 2026-12-01')
+    expect(result.failures.map((item) => item.reason).join('\n')).toContain('expired on 2026-12-15')
+  })
+
+  it('still waives the advisory on the previous 2026-12-01 expiry', () => {
+    const result = evaluate(picomatchReport(), { now: PREVIOUS_EXPIRY })
+    expect(result.ok).toBe(true)
+    expect(result.failures).toEqual([])
+    expect(result.waived.map((item) => item.id)).toEqual(['GHSA-fc5q-39xc-vjpf'])
   })
 
   it('fails any other high or critical advisory', () => {
@@ -307,9 +315,9 @@ describe('audit allowlist', () => {
     expect(script).toContain("'--prefer-online'")
     expect(script).toContain('return entry?.dev === true')
     expect(script).toContain("id: 'GHSA-fc5q-39xc-vjpf'")
-    expect(script).toContain("expires: '2026-12-01'")
+    expect(script).toContain("expires: '2026-12-15'")
     expect(runbook).toContain('GHSA-fc5q-39xc-vjpf')
-    expect(runbook).toContain('2026-12-01')
+    expect(runbook).toContain('2026-12-15')
     expect(runbook).toContain('`dev: true`')
     expect(runbook).toContain('`devOptional` is not dev-only')
     expect(runbook).toContain('npm audit --omit=dev --json')

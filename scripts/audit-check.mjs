@@ -19,9 +19,9 @@ export const AUDIT_LEVEL = 'high'
 export const ALLOWLIST = [
   {
     id: 'GHSA-fc5q-39xc-vjpf',
-    expires: '2026-12-01',
+    expires: '2026-12-15',
     reason:
-      'picomatch <=4.0.7 (ReDoS via repeated extglobs) has no patched release. Every installed copy is a devDependency of vitest, vite, or tinyglobby.',
+      'picomatch <=4.0.7 (ReDoS via repeated extglobs) has no patched release. Latest stable is 4.0.7. Every installed copy is a devDependency of vitest, vite, or tinyglobby. Renewed from 2026-12-01 because no published version sits outside that range.',
   },
 ]
 
