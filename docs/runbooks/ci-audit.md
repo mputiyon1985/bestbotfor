@@ -10,16 +10,29 @@ The script runs `npm audit --json --audit-level=high` and reads that JSON. High 
 
 | id | expires | reason |
 | --- | --- | --- |
-| `GHSA-fc5q-39xc-vjpf` | `2026-12-01` | picomatch `<=4.0.7` (ReDoS via repeated extglobs) has no patched release. Every installed copy is a devDependency of vitest, vite, or tinyglobby. |
+| `GHSA-fc5q-39xc-vjpf` | `2026-12-15` | picomatch `<=4.0.7` (ReDoS via repeated extglobs) has no patched release. Every installed copy is a devDependency of vitest, vite, or tinyglobby. Renewed from `2026-12-01` because no published version sits outside that range. |
 
 The entry waives that advisory id only while all of these stay true:
 
-- The UTC date is before `2026-12-01`. On `2026-12-01` the waiver stops and the advisory fails the job again.
+- The UTC date is before `2026-12-15`. On `2026-12-15` the waiver stops and the advisory fails the job again.
 - Every installed copy has `dev: true` in `package-lock.json`, on each `npm audit` node and on every lockfile copy of that package. `devOptional` is not dev-only: `npm ls --omit=dev` still installs those packages. A copy without `dev: true` fails the job, and the waiver is not applied.
 - `npm audit --omit=dev --json` does not contain this advisory id. The script reads that output. An exact id match voids the waiver. A longer id such as `GHSA-fc5q-39xc-vjpfX` or `GHSA-fc5q-39xc-vjpf-extra` is a different advisory.
 - No stable release of the package sits outside the advisory range. The script reads `npm view picomatch versions --json --prefer-online`. Prereleases are ignored. A stable version outside `<=4.0.7` means a patched picomatch is published, the waiver stops, and the job fails on the advisory again.
 
-npm currently suggests fixing the finding by moving vitest to `3.1.4`, a semver-major downgrade of a different package. The waiver looks for a stable picomatch release outside `<=4.0.7`. The latest stable picomatch when this entry was added was `4.0.7`.
+npm suggests fixing the finding by moving vitest to `3.1.4`, a semver-major downgrade of a different package. The waiver looks for a stable picomatch release outside `<=4.0.7`.
+
+## Why the waiver was renewed
+
+Checked on 2026-11-30. `npm view picomatch version` is `4.0.7`. The published version list ends at `4.0.7`. [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) lists patched versions as none and affected versions as `<=4.0.7`. GitHub withdrew the advisory on 2026-11-18 because it is not a security issue. `npm audit --audit-level=high` on this lockfile currently reports zero high or critical advisories and does not mention picomatch. The waiver stays so a restored advisory still passes until `2026-12-15`.
+
+No parent upgrade leaves the range. The installed copies, and the latest parent releases checked the same day, all resolve picomatch to `4.0.7`:
+
+- `vitest@5.0.5` (latest `5.1.2`) depends on `picomatch@^4.0.7`
+- `vite@8.3.4` (latest `8.4.0`) depends on `picomatch@^4.0.7`
+- `tinyglobby@0.2.17` (latest) depends on `picomatch@^4.0.4`
+- `fdir@6.5.0` (latest) has an optional peer of `picomatch@^3 || ^4`
+
+An `overrides` entry cannot select a version that is not on the registry. A direct dependency on `picomatch@4.0.7` is the same release already installed.
 
 The expired entry can stay in the file. The date check is what makes the job fail again. Delete the entry in a follow-up once the package is upgraded or the finding is otherwise gone.
 
