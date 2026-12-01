@@ -38,6 +38,9 @@ describe('content security policy', () => {
       expect(directive(name)).toContain('https://clerk.bestbotfor.com')
     }
     expect(directive('frame-src')).toContain('https://accounts.bestbotfor.com')
+    expect(directive('frame-src')).toContain('https://www.youtube-nocookie.com')
+    expect(directive('frame-src')).not.toContain('https://www.youtube.com')
+    expect(directive('media-src')).toEqual(["'self'", 'https://api.clipflux.ai'])
     expect(directive('form-action')).toEqual(["'self'", 'https://accounts.bestbotfor.com'])
     expect(directive('script-src')).toContain('https://*.clerk.com')
     expect(directive('connect-src')).toContain('https://*.clerk.com')

@@ -16773,9 +16773,7 @@ export const toolSeeds: ToolSeed[] = [
     skillLevel: 'beginner',
     platforms: ['Web'],
     lastVerifiedAt: SCOUTED_2026_11_21,
-    fits: [
-      { task: 'video', score: 76, notes: 'Turns long videos into ranked, captioned 9:16 clips instantly.' },
-    ],
+    fits: [],
     affiliate: {
       hasProgram: true,
       network: null,
