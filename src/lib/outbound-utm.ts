@@ -7,9 +7,9 @@
  * the /go link, are never overwritten or mixed with ours. A key counts when
  * it starts with utm_ or utm-. DocsAlot's tracking link uses the hyphen.
  * Sendr's Cello code, Julius AI's Dub code, Context.dev's link code,
- * getimg.ai's referral code, Rankfender's referral path, Polylane's Dub path,
- * and DocsAlot's Stripe checkout codes are the path.
- * Videco's Endorsely code, SnapDub's in-house code, and ClipFlux's via query
+ * getimg.ai's referral code, Rankfender's referral path, ClipFlux's referral path,
+ * Polylane's Dub path, and DocsAlot's Stripe checkout codes are the path.
+ * Videco's Endorsely code and SnapDub's in-house code
  * are the via query on an empty path. Authoric AI's ref, deed.page's ref, and
  * Nexscope's fpr are pinned queries on an empty path. Aisma's via query is on
  * /p. Gen.new's referral path, Joonoo's /v path, Burncaps's ref query, and
@@ -42,7 +42,7 @@ const EXACT_TRACKING_URLS: readonly {
   { host: 'authoric.ai', pathname: '/', search: '?ref=markputiyo50', url: 'https://authoric.ai/?ref=markputiyo50' },
   { host: 'deed.page', pathname: '/', search: '?ref=aff-mk6svt3s', url: 'https://deed.page/?ref=aff-mk6svt3s' },
   { host: 'www.nexscope.ai', pathname: '/', search: '?fpr=mark-c56b83', url: 'https://www.nexscope.ai/?fpr=mark-c56b83' },
-  { host: 'clipflux.ai', pathname: '/', search: '?via=mark', url: 'https://clipflux.ai?via=mark' },
+  { host: 'clipflux.ai', pathname: '/r/mark', url: 'https://clipflux.ai/r/mark' },
   { host: 'www.aisma.ai', pathname: '/p', search: '?via=mark-a3a5bf', url: 'https://www.aisma.ai/p?via=mark-a3a5bf' },
   { host: 'gen.new', pathname: '/r/C3XulvleKgt0', url: 'https://gen.new/r/C3XulvleKgt0' },
   { host: 'burncaps.app', pathname: '/', search: '?ref=bestbotfor', url: 'https://burncaps.app/?ref=bestbotfor' },

@@ -85,10 +85,11 @@ describe('outbound UTMs', () => {
     const nexscope = 'https://www.nexscope.ai/?fpr=mark-c56b83'
     expect(withOutboundUtm(nexscope, 'direct')).toBe(nexscope)
     expect(withOutboundUtm('https://www.nexscope.ai/', 'direct')).toContain('utm_source=bestbotfor')
-    const clipflux = 'https://clipflux.ai?via=mark'
+    const clipflux = 'https://clipflux.ai/r/mark'
     expect(withOutboundUtm(clipflux, 'direct')).toBe(clipflux)
     expect(withOutboundUtm(clipflux, 'tool')).toBe(clipflux)
-    expect(withOutboundUtm('https://clipflux.ai/?via=mark', 'direct')).toBe(clipflux)
+    expect(withOutboundUtm(`${clipflux}?utm_source=x&foo=1`, 'direct')).toBe(clipflux)
+    expect(exactPinnedTrackingUrl('https://clipflux.ai/?via=mark')).toBeNull()
     expect(withOutboundUtm('https://clipflux.ai/', 'direct')).toContain('utm_source=bestbotfor')
     expect(withOutboundUtm('https://clipflux.ai/', 'direct')).not.toContain('via=')
     const aisma = 'https://www.aisma.ai/p?via=mark-a3a5bf'

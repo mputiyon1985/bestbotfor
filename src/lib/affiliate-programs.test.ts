@@ -39,7 +39,7 @@ const LIVE_AFFILIATE_URLS = {
   'authoric-ai': 'https://authoric.ai/?ref=markputiyo50',
   'deed-page': 'https://deed.page/?ref=aff-mk6svt3s',
   nexscope: 'https://www.nexscope.ai/?fpr=mark-c56b83',
-  clipflux: 'https://clipflux.ai?via=mark',
+  clipflux: 'https://clipflux.ai/r/mark',
   aisma: 'https://www.aisma.ai/p?via=mark-a3a5bf',
   'gen-new': 'https://gen.new/r/C3XulvleKgt0',
   burncaps: 'https://burncaps.app/?ref=bestbotfor',
@@ -100,7 +100,9 @@ describe('approved affiliate programs', () => {
     expect(read('src/data/deals.seed.ts')).not.toContain("toolSlug: 'perfos'")
     expect(toolSeeds.find((tool) => tool.slug === 'nexscope')?.affiliate.commissionNote).toBe('50% of the first charge.')
     expect(read('src/data/deals.seed.ts')).not.toContain("toolSlug: 'nexscope'")
-    expect(toolSeeds.find((tool) => tool.slug === 'clipflux')?.affiliate.commissionNote).toBe('20% for 12 months.')
+    expect(toolSeeds.find((tool) => tool.slug === 'clipflux')?.affiliate.commissionNote).toBe(
+      '20% of every subscription for 12 months, up to $189 per Pro customer',
+    )
     expect(read('src/data/deals.seed.ts')).not.toContain("toolSlug: 'clipflux'")
     expect(toolSeeds.find((tool) => tool.slug === 'aisma')?.affiliate.commissionNote).toBe('25% for 12 months.')
     expect(read('src/data/deals.seed.ts')).not.toContain("toolSlug: 'aisma'")

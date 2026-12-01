@@ -954,7 +954,7 @@ describe('bot scout 2026-11-21', () => {
       ["// affiliate: approved and seeded active. Tracking URL https://authoric.ai/?ref=markputiyo50", "slug: 'beepop'"],
       ["// affiliate: approved and seeded active. Tracking URL https://deed.page/?ref=aff-mk6svt3s", "slug: 'deskmagic'"],
       ["// affiliate: approved and seeded active. Tracking URL https://www.nexscope.ai/?fpr=mark-c56b83", "slug: 'ningal-app-generator'"],
-      ["// affiliate: approved and seeded active. Tracking URL https://clipflux.ai?via=mark", "slug: 'clothesmorph'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://clipflux.ai/r/mark", "slug: 'clothesmorph'"],
       ["// affiliate: approved and seeded active. Tracking URL https://www.aisma.ai/p?via=mark-a3a5bf", "slug: 'alineo'"],
       ["// affiliate: approved and seeded active. Tracking URL https://gen.new/r/C3XulvleKgt0", "slug: 'localinbox'"],
       ["// affiliate: approved and seeded active. Tracking URL https://joonoo.art/v/AA044157", "slug: 'kinetik'"],

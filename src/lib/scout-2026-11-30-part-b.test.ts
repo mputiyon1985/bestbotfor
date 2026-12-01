@@ -301,7 +301,7 @@ describe('bot scout 2026-11-30 part B', () => {
       expect(tool.url.startsWith('https://'), slug).toBe(true)
       expect(tool.url, slug).not.toMatch(/\/go(\/|$)/)
       const wired = {
-        clipflux: { affiliateUrl: 'https://clipflux.ai?via=mark', allowedHosts: ['clipflux.ai', 'clipflux.ai/?via=mark'] },
+        clipflux: { affiliateUrl: 'https://clipflux.ai/r/mark', allowedHosts: ['clipflux.ai', 'clipflux.ai/r/mark'] },
         aisma: { affiliateUrl: 'https://www.aisma.ai/p?via=mark-a3a5bf', allowedHosts: ['aisma.ai', 'www.aisma.ai/p?via=mark-a3a5bf'] },
         perfos: { affiliateUrl: 'https://perfos.pl/en/start?src=bestbotfor', allowedHosts: ['perfos.pl', 'perfos.pl/en/start?src=bestbotfor'] },
       } as const
@@ -2956,12 +2956,12 @@ describe('bot scout 2026-11-30 part B', () => {
       network: null,
       sourceUrl: null,
       status: 'active',
-      commissionNote: '20% for 12 months.',
-      affiliateUrl: 'https://clipflux.ai?via=mark',
+      commissionNote: '20% of every subscription for 12 months, up to $189 per Pro customer',
+      affiliateUrl: 'https://clipflux.ai/r/mark',
     })
-    expect(seed('clipflux').allowedHosts).toEqual(['clipflux.ai', 'clipflux.ai/?via=mark'])
-    expect(servesAffiliateLink('clipflux', 'https://clipflux.ai?via=mark', 'active')).toBe(true)
-    expect(servesAffiliateLink('clipflux', 'https://clipflux.ai?via=mark', 'inactive')).toBe(false)
+    expect(seed('clipflux').allowedHosts).toEqual(['clipflux.ai', 'clipflux.ai/r/mark'])
+    expect(servesAffiliateLink('clipflux', 'https://clipflux.ai/r/mark', 'active')).toBe(true)
+    expect(servesAffiliateLink('clipflux', 'https://clipflux.ai/r/mark', 'inactive')).toBe(false)
     expect(servesAffiliateLink('clipflux', 'https://clipflux.ai/', 'active')).toBe(false)
     expect(seed('aisma').affiliate).toEqual({
       hasProgram: true,
@@ -2990,7 +2990,7 @@ describe('bot scout 2026-11-30 part B', () => {
     const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
     const scoutBlock = catalog.slice(catalog.indexOf('Bot scout 2026-11-30, part B'))
     const cuts = [
-      ["// affiliate: approved and seeded active. Tracking URL https://clipflux.ai?via=mark", "slug: 'clothesmorph'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://clipflux.ai/r/mark", "slug: 'clothesmorph'"],
       ["// affiliate: approved and seeded active. Tracking URL https://www.aisma.ai/p?via=mark-a3a5bf", "slug: 'alineo'"],
       ["// affiliate: approved and seeded active. Tracking URL https://perfos.pl/en/start?src=bestbotfor", "slug: 'play-policy-checker'"],
       ["// affiliate: approved and seeded active. Tracking URL https://gen.new/r/C3XulvleKgt0", "slug: 'localinbox'"],
@@ -3008,7 +3008,7 @@ describe('bot scout 2026-11-30 part B', () => {
     expect(withoutWired).not.toContain('rel="sponsored"')
     expect(withoutWired).not.toMatch(/status: 'active'/)
     expect(withoutWired).not.toMatch(/\?ref=|\?via=|utm_/)
-    expect(scoutBlock).toContain('https://clipflux.ai?via=mark')
+    expect(scoutBlock).toContain('https://clipflux.ai/r/mark')
     expect(scoutBlock).toContain('https://www.aisma.ai/p?via=mark-a3a5bf')
     expect(scoutBlock).toContain('https://perfos.pl/en/start?src=bestbotfor')
     expect(scoutBlock).not.toContain('BLACKFRIDAY')

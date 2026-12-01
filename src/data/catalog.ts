@@ -31414,14 +31414,14 @@ export const toolSeeds: ToolSeed[] = [
     affiliate: none,
   }),
   // scout 2026-11-30 | category: AI video | scout rating 3.1 (not shown) | launch: 2026-11-23 to 2026-11-30 (There's An AI For That 'just released'; launch date not stated on the tool's site) | Sponsorship unknown.
-  // affiliate: approved and seeded active. Tracking URL https://clipflux.ai?via=mark. The allowlist pins that query on the empty path. /go/clipflux sends that URL and does not add other parameters. Commission note: 20% for 12 months. Network is unset, so no SubID is added.
+  // affiliate: approved and seeded active. Tracking URL https://clipflux.ai/r/mark. The allowlist pins that path. /go/clipflux sends that URL and does not add other parameters. Commission note: 20% of every subscription for 12 months, up to $189 per Pro customer. Network is unset, so no SubID is added.
   tool({
     slug: 'clipflux',
     addedAt: SCOUTED_2026_11_30,
     name: 'ClipFlux',
     vendor: 'ClipFlux',
     url: 'https://clipflux.ai',
-    allowedHosts: ['clipflux.ai', 'clipflux.ai/?via=mark'],
+    allowedHosts: ['clipflux.ai', 'clipflux.ai/r/mark'],
     category: 'AI video',
     shortDesc: 'ClipFlux is a faceless AI video generator that creates full-length YouTube videos, Shorts, and TikToks from a single idea, handling script, visuals, voice, captions, thumbnails, and scheduled publishing automatically.',
     longDesc:
@@ -31438,8 +31438,8 @@ export const toolSeeds: ToolSeed[] = [
       network: null,
       sourceUrl: null,
       status: 'active',
-      commissionNote: '20% for 12 months.',
-      affiliateUrl: 'https://clipflux.ai?via=mark',
+      commissionNote: '20% of every subscription for 12 months, up to $189 per Pro customer',
+      affiliateUrl: 'https://clipflux.ai/r/mark',
     },
   }),
   // scout 2026-11-30 | category: Images | scout rating 3.1 (not shown) | launch: 2026-11-25 (Show HN) | affiliate not seeded. Sponsorship unknown.
