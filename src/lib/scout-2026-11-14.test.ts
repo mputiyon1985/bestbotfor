@@ -45,10 +45,10 @@ describe('bot scout 2026-11-14', () => {
     expect(new Set(SLUGS).size).toBe(16)
     expect(toolSeeds.filter((tool) => SLUGS.includes(tool.slug as (typeof SLUGS)[number]))).toHaveLength(16)
     expect(new Set(toolSeeds.map((tool) => tool.slug)).size).toBe(toolSeeds.length)
-    expect(toolSeeds).toHaveLength(1113)
-    expect(toolSeeds.filter((tool) => !tool.unlisted)).toHaveLength(1109)
+    expect(toolSeeds).toHaveLength(1372)
+    expect(toolSeeds.filter((tool) => !tool.unlisted)).toHaveLength(1368)
     expect(toolSeeds.filter((tool) => tool.unlisted)).toHaveLength(4)
-    expect(unratedSlugs).toHaveLength(1001)
+    expect(unratedSlugs).toHaveLength(1260)
     for (const slug of SLUGS) {
       const tool = seed(slug)
       expect(tool.addedAt, slug).toBe(SCOUT)
@@ -240,7 +240,7 @@ describe('bot scout 2026-11-14', () => {
     }
     expect(seed('snapdub').affiliate).toEqual({
       hasProgram: true,
-      network: 'in-house',
+      network: 'PromoteKit',
       sourceUrl: 'https://snapdub.ai/affiliate',
       status: 'active',
       commissionNote: '30% of each sale for 12 months (90-day cookie).',

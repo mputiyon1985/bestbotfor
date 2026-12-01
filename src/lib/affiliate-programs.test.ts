@@ -181,7 +181,7 @@ describe('affiliate disclosure and ops', () => {
     expect(html).toContain('getimg.ai — active')
     expect(html).toContain('Rankfender 3.0 — active')
     expect(html).toContain('Polylane — active')
-    expect(html).toContain('SnapDub (in-house) — active')
+    expect(html).toContain('SnapDub (PromoteKit) — active')
     expect(html.match(/— active/g)).toHaveLength(14)
     expect(html).toContain('Writesonic — switched off')
     expect(html).toContain('Lovable (Impact) — switched off')

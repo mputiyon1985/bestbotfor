@@ -25,7 +25,7 @@ vi.mock('@/lib/catalog', () => ({
     return Promise.resolve({
       id: 42,
       url: 'https://snapdub.ai',
-      affiliate: { affiliateUrl: 'https://snapdub.ai?via=bestbotfor', status: 'active', network: 'in-house' },
+      affiliate: { affiliateUrl: 'https://snapdub.ai?via=bestbotfor', status: 'active', network: 'PromoteKit' },
     })
   },
 }))
