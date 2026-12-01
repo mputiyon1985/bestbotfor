@@ -134,6 +134,36 @@ describe('live affiliate redirects match main', () => {
         subIdParam: null,
         official: 'https://snapdub.ai/',
       },
+      'authoric-ai': {
+        stored: 'https://authoric.ai/?ref=markputiyo50',
+        location: 'https://authoric.ai/?ref=markputiyo50',
+        subIdParam: null,
+        official: 'https://authoricai.com/',
+      },
+      'deed-page': {
+        stored: 'https://deed.page/?ref=aff-mk6svt3s',
+        location: 'https://deed.page/?ref=aff-mk6svt3s',
+        subIdParam: null,
+        official: 'https://deed.page/',
+      },
+      nexscope: {
+        stored: 'https://www.nexscope.ai/?fpr=mark-c56b83',
+        location: 'https://www.nexscope.ai/?fpr=mark-c56b83',
+        subIdParam: null,
+        official: 'https://www.nexscope.ai/',
+      },
+      clipflux: {
+        stored: 'https://clipflux.ai?via=mark',
+        location: 'https://clipflux.ai?via=mark',
+        subIdParam: null,
+        official: 'https://clipflux.ai/',
+      },
+      aisma: {
+        stored: 'https://www.aisma.ai/p?via=mark-a3a5bf',
+        location: 'https://www.aisma.ai/p?via=mark-a3a5bf',
+        subIdParam: null,
+        official: 'https://aisma.ai/developers',
+      },
     } as const
 
     for (const [slug, expected] of Object.entries(activated)) {
@@ -206,6 +236,29 @@ describe('live affiliate redirects match main', () => {
       })
       expect(outcome.status === 302 && outcome.location.includes('utm_'), search).toBe(false)
       expect(outcome.status === 302 && outcome.location.includes('externalId'), search).toBe(false)
+    }
+  })
+
+  it('sends /go for Authoric AI, deed.page, Nexscope, ClipFlux, and Aisma to their exact tracking links and drops any inbound query', async () => {
+    const wired = {
+      'authoric-ai': { tracking: 'https://authoric.ai/?ref=markputiyo50', official: 'https://authoricai.com/' },
+      'deed-page': { tracking: 'https://deed.page/?ref=aff-mk6svt3s', official: 'https://deed.page/' },
+      nexscope: { tracking: 'https://www.nexscope.ai/?fpr=mark-c56b83', official: 'https://www.nexscope.ai/' },
+      clipflux: { tracking: 'https://clipflux.ai?via=mark', official: 'https://clipflux.ai/' },
+      aisma: { tracking: 'https://www.aisma.ai/p?via=mark-a3a5bf', official: 'https://aisma.ai/developers' },
+    } as const
+    for (const [slug, expected] of Object.entries(wired)) {
+      expect(resolveHeadGoRedirect(slug), slug).toMatchObject({ status: 302, location: expected.official })
+      for (const search of ['', '?utm_source=x', '?utm_source=x&utm_medium=email&foo=1', '?ref=other']) {
+        const outcome = await go(slug, search)
+        expect(outcome, `${slug}${search}`).toMatchObject({
+          status: 302,
+          location: expected.tracking,
+          click: { affiliate: true, programId: 1, subIdParam: null },
+        })
+        expect(outcome.status === 302 && outcome.location.includes('utm_'), `${slug}${search}`).toBe(false)
+        expect(outcome.status === 302 && outcome.location.includes('externalId'), `${slug}${search}`).toBe(false)
+      }
     }
   })
 

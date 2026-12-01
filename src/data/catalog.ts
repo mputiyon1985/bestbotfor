@@ -24249,7 +24249,7 @@ export const toolSeeds: ToolSeed[] = [
 
   // Bot scout 2026-11-30. Unrated: no editorial score, pros or cons until Forge rubric review.
   // Scout ratings stay in the comments and are not shown. Ratings above 3.9 are capped at 3.9. Unknowns stay unknown.
-  // All 259 use the empty affiliate. Vendors that publish a partner program: ContentIn, Contral, Authoric AI, deed.page, Daydream, Bifura, Finseo, Joonoo.art, Nexscope, Wiredesk, Granular, ReBillion. No BestBotFor tracking link is stored.
+  // 256 of these 259 use the empty affiliate. Authoric AI, deed.page, and Nexscope are approved and seeded active with BestBotFor tracking links. Vendors that publish a partner program and are not wired: ContentIn, Contral, Daydream, Bifura, Finseo, Joonoo.art, Wiredesk, Granular, ReBillion. No tracking link is stored for those.
   // No BestBotFor sponsorship is recorded.
   // Public vendor offers are not stored as deals. Promo codes are not stored. No /go tracking link is stored.
   // Every tool in this batch uses a missing logo row.
@@ -24908,14 +24908,15 @@ export const toolSeeds: ToolSeed[] = [
     fits: [],
     affiliate: none,
   }),
-  // scout 2026-11-30 | category: Writing | scout rating 3.8 (not shown) | launch: 2026-11-24 (Show HN) | affiliate not seeded. Sponsorship unknown.
+  // scout 2026-11-30 | category: Writing | scout rating 3.8 (not shown) | launch: 2026-11-24 (Show HN) | Sponsorship unknown.
+  // affiliate: approved and seeded active. Tracking URL https://authoric.ai/?ref=markputiyo50. The allowlist pins that query on the empty path of authoric.ai. The official site stays authoricai.com. /go/authoric-ai sends that URL and does not add other parameters. Commission note: 33% lifetime recurring. Network is unset, so no SubID is added.
   tool({
     slug: 'authoric-ai',
     addedAt: SCOUTED_2026_11_30,
     name: 'Authoric AI',
     vendor: 'Authoric AI',
     url: 'https://authoricai.com',
-    allowedHosts: ['authoricai.com'],
+    allowedHosts: ['authoricai.com', 'authoric.ai/?ref=markputiyo50'],
     category: 'Writing',
     shortDesc: 'All-in-one AI book writing and publishing platform. Write, illustrate and format complete books under a single dashboard with 100% author ownership.',
     longDesc:
@@ -24927,7 +24928,14 @@ export const toolSeeds: ToolSeed[] = [
     platforms: ['Web'],
     lastVerifiedAt: SCOUTED_2026_11_30,
     fits: [],
-    affiliate: none,
+    affiliate: {
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '33% lifetime recurring.',
+      affiliateUrl: 'https://authoric.ai/?ref=markputiyo50',
+    },
   }),
   // scout 2026-11-30 | category: Images | scout rating 3.8 (not shown) | launch: 2026-11-23 to 2026-11-30 (There's An AI For That 'just released'; launch date not stated on the tool's site) | affiliate not seeded. Sponsorship unknown.
   tool({
@@ -25034,14 +25042,15 @@ export const toolSeeds: ToolSeed[] = [
     fits: [],
     affiliate: none,
   }),
-  // scout 2026-11-30 | category: Agent builder | scout rating 3.8 (not shown) | launch: 2026-11-23 to 2026-11-30 (There's An AI For That 'just released'; launch date not stated on the tool's site) | affiliate not seeded. Sponsorship unknown.
+  // scout 2026-11-30 | category: Agent builder | scout rating 3.8 (not shown) | launch: 2026-11-23 to 2026-11-30 (There's An AI For That 'just released'; launch date not stated on the tool's site) | Sponsorship unknown.
+  // affiliate: approved and seeded active. Tracking URL https://deed.page/?ref=aff-mk6svt3s. The allowlist pins that query on the empty path. /go/deed-page sends that URL and does not add other parameters. No commission terms were given. Network is unset, so no SubID is added.
   tool({
     slug: 'deed-page',
     addedAt: SCOUTED_2026_11_30,
     name: 'deed.page',
     vendor: 'deed.page',
     url: 'https://deed.page',
-    allowedHosts: ['deed.page'],
+    allowedHosts: ['deed.page', 'deed.page/?ref=aff-mk6svt3s'],
     category: 'Agent builder',
     shortDesc: 'deed.page is static web hosting for AI agents: one PUT or POST turns your agent\'s files into a permanent public URL at the slug it picks. Free tier covers 25 sites of 25 MB each with no signup, no emailed code, no claim link, and no expiry.',
     longDesc:
@@ -25053,7 +25062,14 @@ export const toolSeeds: ToolSeed[] = [
     platforms: ['Web'],
     lastVerifiedAt: SCOUTED_2026_11_30,
     fits: [],
-    affiliate: none,
+    affiliate: {
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: null,
+      affiliateUrl: 'https://deed.page/?ref=aff-mk6svt3s',
+    },
   }),
   // scout 2026-11-30 | category: Productivity | scout rating 3.8 (not shown) | launch: 2026-11-24 (Product Hunt, featured) | affiliate not seeded. Sponsorship unknown.
   tool({
@@ -27722,14 +27738,15 @@ export const toolSeeds: ToolSeed[] = [
     fits: [],
     affiliate: none,
   }),
-  // scout 2026-11-30 | category: AI video | scout rating 3.5 (not shown) | launch: 2026-11-23 (Product Hunt) | affiliate not seeded. Sponsorship unknown.
+  // scout 2026-11-30 | category: AI video | scout rating 3.5 (not shown) | launch: 2026-11-23 (Product Hunt) | Sponsorship unknown.
+  // affiliate: approved and seeded active. Tracking URL https://www.nexscope.ai/?fpr=mark-c56b83. The allowlist pins that query on the empty path. /go/nexscope sends that URL and does not add other parameters. Commission note: 50% of the first charge. Network is unset, so no SubID is added.
   tool({
     slug: 'nexscope',
     addedAt: SCOUTED_2026_11_30,
     name: 'Nexscope',
     vendor: 'Nexscope',
     url: 'https://www.nexscope.ai',
-    allowedHosts: ['www.nexscope.ai'],
+    allowedHosts: ['www.nexscope.ai', 'www.nexscope.ai/?fpr=mark-c56b83'],
     category: 'AI video',
     shortDesc: 'Nexscope provides ecommerce data from multiple marketplaces and AI tools for generating product images and videos, all in one platform.',
     longDesc:
@@ -27741,7 +27758,14 @@ export const toolSeeds: ToolSeed[] = [
     platforms: ['Web'],
     lastVerifiedAt: SCOUTED_2026_11_30,
     fits: [],
-    affiliate: none,
+    affiliate: {
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '50% of the first charge.',
+      affiliateUrl: 'https://www.nexscope.ai/?fpr=mark-c56b83',
+    },
   }),
   // scout 2026-11-30 | category: App builder | scout rating 3.5 (not shown) | launch: 2026-11-23 to 2026-11-30 (There's An AI For That 'just released'; launch date not stated on the tool's site) | affiliate not seeded. Sponsorship unknown.
   tool({
@@ -29700,7 +29724,7 @@ export const toolSeeds: ToolSeed[] = [
 
   // Bot scout 2026-11-30, part B. Unrated: no editorial score, pros or cons until Forge rubric review.
   // Scout ratings stay in the comments and are not shown. Ratings above 3.9 are capped at 3.9. Unknowns stay unknown.
-  // All 258 use the empty affiliate. Vendors that publish a partner program: 3way.social, EcomEye, Hala AI, Linger, Pan AI, PerfOS, Play Policy Checker, Proofable, QA.tech, SurgeShorts, ClipFlux, ClothesMorph, Aisma, Backdoor, Cinemation, FreshStore, iBoomto AI, Namova, Rendergrid, Mesakem. No BestBotFor tracking link is stored.
+  // 256 of these 258 use the empty affiliate. ClipFlux and Aisma are approved and seeded active with BestBotFor tracking links. Vendors that publish a partner program and are not wired: 3way.social, EcomEye, Hala AI, Linger, Pan AI, PerfOS, Play Policy Checker, Proofable, QA.tech, SurgeShorts, ClothesMorph, Backdoor, Cinemation, FreshStore, iBoomto AI, Namova, Rendergrid, Mesakem. No tracking link is stored for those.
   // No BestBotFor sponsorship is recorded.
   // Public vendor offers are not stored as deals. Promo codes are not stored. No /go tracking link is stored.
   // Every tool in this batch uses a missing logo row.
@@ -31366,14 +31390,15 @@ export const toolSeeds: ToolSeed[] = [
     fits: [],
     affiliate: none,
   }),
-  // scout 2026-11-30 | category: AI video | scout rating 3.1 (not shown) | launch: 2026-11-23 to 2026-11-30 (There's An AI For That 'just released'; launch date not stated on the tool's site) | affiliate not seeded. Sponsorship unknown.
+  // scout 2026-11-30 | category: AI video | scout rating 3.1 (not shown) | launch: 2026-11-23 to 2026-11-30 (There's An AI For That 'just released'; launch date not stated on the tool's site) | Sponsorship unknown.
+  // affiliate: approved and seeded active. Tracking URL https://clipflux.ai?via=mark. The allowlist pins that query on the empty path. /go/clipflux sends that URL and does not add other parameters. Commission note: 20% for 12 months. Network is unset, so no SubID is added.
   tool({
     slug: 'clipflux',
     addedAt: SCOUTED_2026_11_30,
     name: 'ClipFlux',
     vendor: 'ClipFlux',
     url: 'https://clipflux.ai',
-    allowedHosts: ['clipflux.ai'],
+    allowedHosts: ['clipflux.ai', 'clipflux.ai/?via=mark'],
     category: 'AI video',
     shortDesc: 'ClipFlux is a faceless AI video generator that creates full-length YouTube videos, Shorts, and TikToks from a single idea, handling script, visuals, voice, captions, thumbnails, and scheduled publishing automatically.',
     longDesc:
@@ -31385,7 +31410,14 @@ export const toolSeeds: ToolSeed[] = [
     platforms: ['Web'],
     lastVerifiedAt: SCOUTED_2026_11_30,
     fits: [],
-    affiliate: none,
+    affiliate: {
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '20% for 12 months.',
+      affiliateUrl: 'https://clipflux.ai?via=mark',
+    },
   }),
   // scout 2026-11-30 | category: Images | scout rating 3.1 (not shown) | launch: 2026-11-25 (Show HN) | affiliate not seeded. Sponsorship unknown.
   tool({
@@ -31555,14 +31587,15 @@ export const toolSeeds: ToolSeed[] = [
     fits: [],
     affiliate: none,
   }),
-  // scout 2026-11-30 | category: Video editing | scout rating 3.0 (not shown) | launch: 2026-11-24 (Show HN) | affiliate not seeded. Sponsorship unknown.
+  // scout 2026-11-30 | category: Video editing | scout rating 3.0 (not shown) | launch: 2026-11-24 (Show HN) | Sponsorship unknown.
+  // affiliate: approved and seeded active. Tracking URL https://www.aisma.ai/p?via=mark-a3a5bf. The allowlist pins that path and query. /go/aisma sends that URL and does not add other parameters. Commission note: 25% for 12 months. Network is unset, so no SubID is added.
   tool({
     slug: 'aisma',
     addedAt: SCOUTED_2026_11_30,
     name: 'Aisma',
     vendor: 'Aisma',
     url: 'https://aisma.ai/developers',
-    allowedHosts: ['aisma.ai'],
+    allowedHosts: ['aisma.ai', 'www.aisma.ai/p?via=mark-a3a5bf'],
     category: 'Video editing',
     shortDesc: 'The Aisma API and MCP server let scripts, automation tools, and AI agents edit a video you already shot: upload a 2–60 second clip, describe the change in plain words, get a credit price, start the edit, and fetch the private result.',
     longDesc:
@@ -31574,7 +31607,14 @@ export const toolSeeds: ToolSeed[] = [
     platforms: ['Web'],
     lastVerifiedAt: SCOUTED_2026_11_30,
     fits: [],
-    affiliate: none,
+    affiliate: {
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '25% for 12 months.',
+      affiliateUrl: 'https://www.aisma.ai/p?via=mark-a3a5bf',
+    },
   }),
   // scout 2026-11-30 | category: Agent builder | scout rating 3.0 (not shown) | launch: 2026-11-30 (Product Hunt) | affiliate not seeded. Sponsorship unknown.
   tool({

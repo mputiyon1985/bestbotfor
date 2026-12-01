@@ -303,14 +303,25 @@ describe('bot scout 2026-11-30', () => {
       expect(tool.needsVerification, slug).toBeFalsy()
       expect(tool.url.startsWith('https://'), slug).toBe(true)
       expect(tool.url, slug).not.toMatch(/\/go(\/|$)/)
-      expect(tool.affiliate.affiliateUrl, slug).toBeUndefined()
+      const wired = {
+        'authoric-ai': { affiliateUrl: 'https://authoric.ai/?ref=markputiyo50', allowedHosts: ['authoricai.com', 'authoric.ai/?ref=markputiyo50'] },
+        'deed-page': { affiliateUrl: 'https://deed.page/?ref=aff-mk6svt3s', allowedHosts: ['deed.page', 'deed.page/?ref=aff-mk6svt3s'] },
+        nexscope: { affiliateUrl: 'https://www.nexscope.ai/?fpr=mark-c56b83', allowedHosts: ['www.nexscope.ai', 'www.nexscope.ai/?fpr=mark-c56b83'] },
+      } as const
       expect(unratedSlugs, slug).toContain(slug)
       const copy = tool.shortDesc + ' ' + tool.longDesc
       expect(copy, slug).not.toMatch(/the scout found|catalog URL|sourced from|query string|hand-off|handoff/i)
-      if (slug === VSCODE) {
+      if (slug in wired) {
+        const expected = wired[slug as keyof typeof wired]
+        expect(tool.affiliate.affiliateUrl, slug).toBe(expected.affiliateUrl)
+        expect(tool.allowedHosts, slug).toEqual(expected.allowedHosts)
+        expect(tool.url.includes('?'), slug).toBe(false)
+      } else if (slug === VSCODE) {
+        expect(tool.affiliate.affiliateUrl, slug).toBeUndefined()
         expect(tool.url, slug).toBe('https://marketplace.visualstudio.com/items?itemName=' + VSCODE_ITEM)
         expect(tool.allowedHosts, slug).toEqual(['marketplace.visualstudio.com', 'marketplace.visualstudio.com/items?itemName=' + VSCODE_ITEM])
       } else {
+        expect(tool.affiliate.affiliateUrl, slug).toBeUndefined()
         expect(tool.url.includes('?'), slug).toBe(false)
         expect(tool.allowedHosts, slug).toEqual([new URL(tool.url).hostname])
       }
@@ -1141,23 +1152,79 @@ describe('bot scout 2026-11-30', () => {
     }
   })
 
-  it('leaves every new tool on the empty affiliate and does not change the approved set', () => {
-    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub'])
-    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(14)
-    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'writesonic', 'lovable'])
+  it('leaves the unwired new tools on the empty affiliate and adds Authoric AI, deed.page, and Nexscope to the approved set', () => {
+    const wired = ['authoric-ai', 'deed-page', 'nexscope'] as const
+    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma'])
+    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(19)
+    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'writesonic', 'lovable'])
     for (const slug of SLUGS) {
+      if ((wired as readonly string[]).includes(slug)) continue
       expect(APPROVED_ACTIVE_AFFILIATES, slug).not.toContain(slug)
       expect(PREPARED_AFFILIATE_SLUGS as readonly string[], slug).not.toContain(slug)
       expect(seed(slug).affiliate, slug).toEqual(NONE)
       expect(servesAffiliateLink(slug, null, seed(slug).affiliate.status), slug).toBe(false)
     }
+    expect(seed('authoric-ai').affiliate).toEqual({
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '33% lifetime recurring.',
+      affiliateUrl: 'https://authoric.ai/?ref=markputiyo50',
+    })
+    expect(seed('authoric-ai').allowedHosts).toEqual(['authoricai.com', 'authoric.ai/?ref=markputiyo50'])
+    expect(servesAffiliateLink('authoric-ai', 'https://authoric.ai/?ref=markputiyo50', 'active')).toBe(true)
+    expect(servesAffiliateLink('authoric-ai', 'https://authoric.ai/?ref=markputiyo50', 'inactive')).toBe(false)
+    expect(servesAffiliateLink('authoric-ai', 'https://authoricai.com/', 'active')).toBe(false)
+    expect(seed('deed-page').affiliate).toEqual({
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: null,
+      affiliateUrl: 'https://deed.page/?ref=aff-mk6svt3s',
+    })
+    expect(seed('deed-page').allowedHosts).toEqual(['deed.page', 'deed.page/?ref=aff-mk6svt3s'])
+    expect(servesAffiliateLink('deed-page', 'https://deed.page/?ref=aff-mk6svt3s', 'active')).toBe(true)
+    expect(servesAffiliateLink('deed-page', 'https://deed.page/?ref=aff-mk6svt3s', 'inactive')).toBe(false)
+    expect(servesAffiliateLink('deed-page', 'https://deed.page/', 'active')).toBe(false)
+    expect(seed('nexscope').affiliate).toEqual({
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '50% of the first charge.',
+      affiliateUrl: 'https://www.nexscope.ai/?fpr=mark-c56b83',
+    })
+    expect(seed('nexscope').allowedHosts).toEqual(['www.nexscope.ai', 'www.nexscope.ai/?fpr=mark-c56b83'])
+    expect(servesAffiliateLink('nexscope', 'https://www.nexscope.ai/?fpr=mark-c56b83', 'active')).toBe(true)
+    expect(servesAffiliateLink('nexscope', 'https://www.nexscope.ai/?fpr=mark-c56b83', 'inactive')).toBe(false)
+    expect(servesAffiliateLink('nexscope', 'https://www.nexscope.ai/', 'active')).toBe(false)
     const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
     const scoutBlock = catalog.slice(catalog.indexOf('Bot scout 2026-11-30'))
-    expect(scoutBlock).not.toContain('affiliateUrl')
-    expect(scoutBlock).not.toContain('camp_id')
-    expect(scoutBlock).not.toContain('rel="sponsored"')
-    expect(scoutBlock).not.toMatch(/status: 'active'/)
-    expect(scoutBlock).not.toMatch(/\?ref=|\?via=|utm_/)
+    const cuts = [
+      ["// affiliate: approved and seeded active. Tracking URL https://authoric.ai/?ref=markputiyo50", "slug: 'beepop'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://deed.page/?ref=aff-mk6svt3s", "slug: 'deskmagic'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://www.nexscope.ai/?fpr=mark-c56b83", "slug: 'ningal-app-generator'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://clipflux.ai?via=mark", "slug: 'clothesmorph'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://www.aisma.ai/p?via=mark-a3a5bf", "slug: 'alineo'"],
+    ] as const
+    let withoutWired = scoutBlock
+    for (const [startMark, endSlug] of [...cuts].reverse()) {
+      const start = withoutWired.indexOf(startMark)
+      const end = withoutWired.indexOf(endSlug)
+      expect(start, startMark).toBeGreaterThan(-1)
+      expect(end, endSlug).toBeGreaterThan(start)
+      withoutWired = withoutWired.slice(0, start) + withoutWired.slice(end)
+    }
+    expect(withoutWired).not.toContain('affiliateUrl')
+    expect(withoutWired).not.toContain('camp_id')
+    expect(withoutWired).not.toContain('rel="sponsored"')
+    expect(withoutWired).not.toMatch(/status: 'active'/)
+    expect(withoutWired).not.toMatch(/\?ref=|\?via=|utm_/)
+    expect(scoutBlock).toContain('https://authoric.ai/?ref=markputiyo50')
+    expect(scoutBlock).toContain('https://deed.page/?ref=aff-mk6svt3s')
+    expect(scoutBlock).toContain('https://www.nexscope.ai/?fpr=mark-c56b83')
     expect(scoutBlock).not.toContain('BLACKFRIDAY')
     expect(scoutBlock).toContain('SCOUTED_2026_11_30')
   })

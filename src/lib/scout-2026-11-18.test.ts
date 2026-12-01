@@ -615,9 +615,9 @@ describe('bot scout 2026-11-18', () => {
   })
 
   it('leaves every new tool on the empty affiliate and does not change the approved set', () => {
-    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub'])
-    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(14)
-    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'writesonic', 'lovable'])
+    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma'])
+    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(19)
+    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'writesonic', 'lovable'])
     for (const slug of SLUGS) {
       expect(APPROVED_ACTIVE_AFFILIATES, slug).not.toContain(slug)
       expect(PREPARED_AFFILIATE_SLUGS as readonly string[], slug).not.toContain(slug)
@@ -626,11 +626,26 @@ describe('bot scout 2026-11-18', () => {
     }
     const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
     const scoutBlock = catalog.slice(catalog.indexOf('Bot scout 2026-11-18'))
-    expect(scoutBlock).not.toContain('affiliateUrl')
-    expect(scoutBlock).not.toContain('camp_id')
-    expect(scoutBlock).not.toContain('rel="sponsored"')
-    expect(scoutBlock).not.toMatch(/status: 'active'/)
-    expect(scoutBlock).not.toMatch(/\?ref=|\?via=|utm_/)
+    const laterWiredCuts = [
+      ["// affiliate: approved and seeded active. Tracking URL https://authoric.ai/?ref=markputiyo50", "slug: 'beepop'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://deed.page/?ref=aff-mk6svt3s", "slug: 'deskmagic'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://www.nexscope.ai/?fpr=mark-c56b83", "slug: 'ningal-app-generator'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://clipflux.ai?via=mark", "slug: 'clothesmorph'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://www.aisma.ai/p?via=mark-a3a5bf", "slug: 'alineo'"],
+    ] as const
+    let withoutLaterWired = scoutBlock
+    for (const [startMark, endSlug] of [...laterWiredCuts].reverse()) {
+      const start = withoutLaterWired.indexOf(startMark)
+      const end = withoutLaterWired.indexOf(endSlug)
+      expect(start, startMark).toBeGreaterThan(-1)
+      expect(end, endSlug).toBeGreaterThan(start)
+      withoutLaterWired = withoutLaterWired.slice(0, start) + withoutLaterWired.slice(end)
+    }
+    expect(withoutLaterWired).not.toContain('affiliateUrl')
+    expect(withoutLaterWired).not.toContain('camp_id')
+    expect(withoutLaterWired).not.toContain('rel="sponsored"')
+    expect(withoutLaterWired).not.toMatch(/status: 'active'/)
+    expect(withoutLaterWired).not.toMatch(/\?ref=|\?via=|utm_/)
     expect(scoutBlock).not.toContain('RIDIANPH50')
     expect(scoutBlock).not.toContain('LAUNCH30')
     expect(scoutBlock).not.toContain('1000l6eA')
