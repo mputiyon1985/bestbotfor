@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-const TRACKING = 'https://clipflux.ai?via=mark'
+const TRACKING = 'https://clipflux.ai/r/mark'
 
 const state = vi.hoisted(() => ({
   loaded: [] as string[],
@@ -25,7 +25,7 @@ vi.mock('@/lib/catalog', () => ({
     return Promise.resolve({
       id: 42,
       url: 'https://clipflux.ai',
-      affiliate: { affiliateUrl: 'https://clipflux.ai?via=mark', status: 'active', network: null },
+      affiliate: { affiliateUrl: 'https://clipflux.ai/r/mark', status: 'active', network: null },
     })
   },
 }))

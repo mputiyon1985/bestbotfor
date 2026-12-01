@@ -615,9 +615,9 @@ describe('bot scout 2026-11-18', () => {
   })
 
   it('leaves every new tool on the empty affiliate and does not change the approved set', () => {
-    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma'])
-    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(19)
-    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'writesonic', 'lovable'])
+    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'gen-new', 'burncaps', 'joonoo-art', 'perfos'])
+    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(23)
+    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'gen-new', 'burncaps', 'joonoo-art', 'perfos', 'writesonic', 'lovable'])
     for (const slug of SLUGS) {
       expect(APPROVED_ACTIVE_AFFILIATES, slug).not.toContain(slug)
       expect(PREPARED_AFFILIATE_SLUGS as readonly string[], slug).not.toContain(slug)
@@ -630,8 +630,12 @@ describe('bot scout 2026-11-18', () => {
       ["// affiliate: approved and seeded active. Tracking URL https://authoric.ai/?ref=markputiyo50", "slug: 'beepop'"],
       ["// affiliate: approved and seeded active. Tracking URL https://deed.page/?ref=aff-mk6svt3s", "slug: 'deskmagic'"],
       ["// affiliate: approved and seeded active. Tracking URL https://www.nexscope.ai/?fpr=mark-c56b83", "slug: 'ningal-app-generator'"],
-      ["// affiliate: approved and seeded active. Tracking URL https://clipflux.ai?via=mark", "slug: 'clothesmorph'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://clipflux.ai/r/mark", "slug: 'clothesmorph'"],
       ["// affiliate: approved and seeded active. Tracking URL https://www.aisma.ai/p?via=mark-a3a5bf", "slug: 'alineo'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://burncaps.app/?ref=bestbotfor", "slug: 'what-brandon-thinks'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://joonoo.art/v/AA044157", "slug: 'kinetik'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://perfos.pl/en/start?src=bestbotfor", "slug: 'play-policy-checker'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://gen.new/r/C3XulvleKgt0", "slug: 'localinbox'"],
     ] as const
     let withoutLaterWired = scoutBlock
     for (const [startMark, endSlug] of [...laterWiredCuts].reverse()) {

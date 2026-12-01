@@ -43,9 +43,11 @@ const NOT_IN_CATALOG = 'That tool is not in the catalog.'
  * /go paths that share a catalog tool. Julius AI's catalog slug is julius-ai.
  * /go/julius is that same tool. DocsAlot's catalog slug is docsalot.
  * /go/docsalot-startup and /go/docsalot-team are that same tool.
+ * Joonoo.art's catalog slug is joonoo-art. /go/joonoo is that same tool.
  */
 const GO_SLUG_ALIASES: Readonly<Record<string, string>> = {
   julius: 'julius-ai',
+  joonoo: 'joonoo-art',
   'docsalot-startup': 'docsalot',
   'docsalot-team': 'docsalot',
 }

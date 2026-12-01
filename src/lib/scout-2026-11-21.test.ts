@@ -236,20 +236,30 @@ describe('bot scout 2026-11-21', () => {
       const tool = seed(slug)
       expect(tool.addedAt, slug).toBe(SCOUT)
       expect(tool.lastVerifiedAt, slug).toBe(SCOUT)
-      expect(tool.fits, slug).toEqual([])
+      if (slug === 'burncaps') {
+        expect(tool.fits, slug).toEqual([
+          { task: 'video', score: 76, notes: 'Turns long videos into ranked, captioned 9:16 clips instantly.' },
+        ])
+        expect(tool.affiliate.affiliateUrl, slug).toBe('https://burncaps.app/?ref=bestbotfor')
+        expect(tool.allowedHosts, slug).toEqual(['burncaps.app', 'burncaps.app/?ref=bestbotfor'])
+      } else {
+        expect(tool.fits, slug).toEqual([])
+        expect(tool.affiliate.affiliateUrl, slug).toBeUndefined()
+      }
       expect(tool.unlisted, slug).toBeFalsy()
       expect(tool.needsVerification, slug).toBeFalsy()
       expect(tool.url.startsWith('https://'), slug).toBe(true)
-      expect(tool.affiliate.affiliateUrl, slug).toBeUndefined()
       expect(unratedSlugs, slug).toContain(slug)
       const copy = tool.shortDesc + ' ' + tool.longDesc
       expect(copy, slug).not.toMatch(/the scout found|catalog URL|sourced from|query string|hand-off|handoff/i)
       if (slug === 'sidekick-code-ai') {
         expect(tool.url, slug).toBe('https://marketplace.visualstudio.com/items?itemName=alidendenne.sidekick-code-ai')
         expect(tool.allowedHosts, slug).toEqual(['marketplace.visualstudio.com', 'marketplace.visualstudio.com/items?itemName=alidendenne.sidekick-code-ai'])
-      } else {
+      } else if (slug !== 'burncaps') {
         expect(tool.url.includes('?'), slug).toBe(false)
         expect(tool.allowedHosts, slug).toEqual([new URL(tool.url).hostname])
+      } else {
+        expect(tool.url.includes('?'), slug).toBe(false)
       }
     }
     expect(seed('nova-by-vybe').vendor).toBe('Vybe')
@@ -906,31 +916,49 @@ describe('bot scout 2026-11-21', () => {
       const tool = seed(slug)
       const copy = tool.shortDesc + ' ' + tool.longDesc
       expect(copy, slug).not.toMatch(/exclusive|reader deal|member code|BestBotFor code/i)
-      expect(tool.fits, slug).toEqual([])
+      if (slug !== 'burncaps') expect(tool.fits, slug).toEqual([])
     }
     expect(seed('vi-engine').longDesc).toContain('No promo code is stored')
     expect(seed('kira-ai').longDesc).toContain('No promo code is stored')
     expect(seed('vi-engine').longDesc).not.toContain('FOUNDING100')
   })
 
-  it('leaves every new tool on the empty affiliate and does not change the approved set', () => {
-    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma'])
-    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(19)
-    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'writesonic', 'lovable'])
+  it('leaves the unwired new tools on the empty affiliate and adds Burncaps to the approved set', () => {
+    const wired = ['burncaps'] as const
+    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'gen-new', 'burncaps', 'joonoo-art', 'perfos'])
+    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(23)
+    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'gen-new', 'burncaps', 'joonoo-art', 'perfos', 'writesonic', 'lovable'])
     for (const slug of SLUGS) {
+      if ((wired as readonly string[]).includes(slug)) continue
       expect(APPROVED_ACTIVE_AFFILIATES, slug).not.toContain(slug)
       expect(PREPARED_AFFILIATE_SLUGS as readonly string[], slug).not.toContain(slug)
       expect(seed(slug).affiliate, slug).toEqual(NONE)
       expect(servesAffiliateLink(slug, null, seed(slug).affiliate.status), slug).toBe(false)
     }
+    expect(seed('burncaps').affiliate).toEqual({
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '30% recurring.',
+      affiliateUrl: 'https://burncaps.app/?ref=bestbotfor',
+    })
+    expect(seed('burncaps').allowedHosts).toEqual(['burncaps.app', 'burncaps.app/?ref=bestbotfor'])
+    expect(servesAffiliateLink('burncaps', 'https://burncaps.app/?ref=bestbotfor', 'active')).toBe(true)
+    expect(servesAffiliateLink('burncaps', 'https://burncaps.app/?ref=bestbotfor', 'inactive')).toBe(false)
+    expect(servesAffiliateLink('burncaps', 'https://burncaps.app/', 'active')).toBe(false)
     const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
     const scoutBlock = catalog.slice(catalog.indexOf('Bot scout 2026-11-21'))
     const laterWiredCuts = [
+      ["// affiliate: approved and seeded active. Tracking URL https://burncaps.app/?ref=bestbotfor", "slug: 'what-brandon-thinks'"],
       ["// affiliate: approved and seeded active. Tracking URL https://authoric.ai/?ref=markputiyo50", "slug: 'beepop'"],
       ["// affiliate: approved and seeded active. Tracking URL https://deed.page/?ref=aff-mk6svt3s", "slug: 'deskmagic'"],
       ["// affiliate: approved and seeded active. Tracking URL https://www.nexscope.ai/?fpr=mark-c56b83", "slug: 'ningal-app-generator'"],
-      ["// affiliate: approved and seeded active. Tracking URL https://clipflux.ai?via=mark", "slug: 'clothesmorph'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://clipflux.ai/r/mark", "slug: 'clothesmorph'"],
       ["// affiliate: approved and seeded active. Tracking URL https://www.aisma.ai/p?via=mark-a3a5bf", "slug: 'alineo'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://gen.new/r/C3XulvleKgt0", "slug: 'localinbox'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://joonoo.art/v/AA044157", "slug: 'kinetik'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://perfos.pl/en/start?src=bestbotfor", "slug: 'play-policy-checker'"],
     ] as const
     let withoutLaterWired = scoutBlock
     for (const [startMark, endSlug] of [...laterWiredCuts].reverse()) {
@@ -945,6 +973,7 @@ describe('bot scout 2026-11-21', () => {
     expect(withoutLaterWired).not.toContain('rel="sponsored"')
     expect(withoutLaterWired).not.toMatch(/status: 'active'/)
     expect(withoutLaterWired).not.toMatch(/\?ref=|\?via=|utm_/)
+    expect(scoutBlock).toContain('https://burncaps.app/?ref=bestbotfor')
     expect(scoutBlock).not.toContain('FOUNDING100')
     expect(scoutBlock).toContain('SCOUTED_2026_11_21')
   })

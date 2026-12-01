@@ -32,6 +32,10 @@ export const APPROVED_ACTIVE_AFFILIATES: readonly string[] = [
   'nexscope',
   'clipflux',
   'aisma',
+  'gen-new',
+  'burncaps',
+  'joonoo-art',
+  'perfos',
 ]
 
 /** Prepared programs. A slug here is live only when it is also in APPROVED_ACTIVE_AFFILIATES. */
@@ -55,6 +59,10 @@ export const PREPARED_AFFILIATE_SLUGS = [
   'nexscope',
   'clipflux',
   'aisma',
+  'gen-new',
+  'burncaps',
+  'joonoo-art',
+  'perfos',
   'writesonic',
   'lovable',
 ] as const

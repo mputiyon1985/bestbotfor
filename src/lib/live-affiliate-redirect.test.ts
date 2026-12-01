@@ -153,8 +153,8 @@ describe('live affiliate redirects match main', () => {
         official: 'https://www.nexscope.ai/',
       },
       clipflux: {
-        stored: 'https://clipflux.ai?via=mark',
-        location: 'https://clipflux.ai?via=mark',
+        stored: 'https://clipflux.ai/r/mark',
+        location: 'https://clipflux.ai/r/mark',
         subIdParam: null,
         official: 'https://clipflux.ai/',
       },
@@ -163,6 +163,30 @@ describe('live affiliate redirects match main', () => {
         location: 'https://www.aisma.ai/p?via=mark-a3a5bf',
         subIdParam: null,
         official: 'https://aisma.ai/developers',
+      },
+      'gen-new': {
+        stored: 'https://gen.new/r/C3XulvleKgt0',
+        location: 'https://gen.new/r/C3XulvleKgt0',
+        subIdParam: null,
+        official: 'https://gen.new/',
+      },
+      burncaps: {
+        stored: 'https://burncaps.app/?ref=bestbotfor',
+        location: 'https://burncaps.app/?ref=bestbotfor',
+        subIdParam: null,
+        official: 'https://burncaps.app/',
+      },
+      'joonoo-art': {
+        stored: 'https://joonoo.art/v/AA044157',
+        location: 'https://joonoo.art/v/AA044157',
+        subIdParam: null,
+        official: 'https://joonoo.art/create-comic',
+      },
+      perfos: {
+        stored: 'https://perfos.pl/en/start?src=bestbotfor',
+        location: 'https://perfos.pl/en/start?src=bestbotfor',
+        subIdParam: null,
+        official: 'https://perfos.pl/',
       },
     } as const
 
@@ -239,13 +263,17 @@ describe('live affiliate redirects match main', () => {
     }
   })
 
-  it('sends /go for Authoric AI, deed.page, Nexscope, ClipFlux, and Aisma to their exact tracking links and drops any inbound query', async () => {
+  it('sends /go for Authoric AI, deed.page, Nexscope, ClipFlux, Aisma, Gen.new, Burncaps, Joonoo, and PerfOS to their exact tracking links and drops any inbound query', async () => {
     const wired = {
       'authoric-ai': { tracking: 'https://authoric.ai/?ref=markputiyo50', official: 'https://authoricai.com/' },
       'deed-page': { tracking: 'https://deed.page/?ref=aff-mk6svt3s', official: 'https://deed.page/' },
       nexscope: { tracking: 'https://www.nexscope.ai/?fpr=mark-c56b83', official: 'https://www.nexscope.ai/' },
-      clipflux: { tracking: 'https://clipflux.ai?via=mark', official: 'https://clipflux.ai/' },
+      clipflux: { tracking: 'https://clipflux.ai/r/mark', official: 'https://clipflux.ai/' },
       aisma: { tracking: 'https://www.aisma.ai/p?via=mark-a3a5bf', official: 'https://aisma.ai/developers' },
+      'gen-new': { tracking: 'https://gen.new/r/C3XulvleKgt0', official: 'https://gen.new/' },
+      burncaps: { tracking: 'https://burncaps.app/?ref=bestbotfor', official: 'https://burncaps.app/' },
+      'joonoo-art': { tracking: 'https://joonoo.art/v/AA044157', official: 'https://joonoo.art/create-comic' },
+      perfos: { tracking: 'https://perfos.pl/en/start?src=bestbotfor', official: 'https://perfos.pl/' },
     } as const
     for (const [slug, expected] of Object.entries(wired)) {
       expect(resolveHeadGoRedirect(slug), slug).toMatchObject({ status: 302, location: expected.official })

@@ -24,6 +24,11 @@ import { scoresPublished } from '@/lib/score-visibility'
 import { parseComparePair } from '@/lib/validation'
 import { novaCopy } from '@/content/nova-comparisons'
 import { GuideMarkdown } from '@/components/guide-markdown'
+import { OutboundLink } from '@/components/outbound-link'
+import { ReaderDiscountList } from '@/components/reader-discount'
+import { AffiliateDisclosure } from '@/components/affiliate-disclosure'
+import { servesAffiliateLink } from '@/lib/go-redirect'
+import { readerDiscountsFor } from '@/lib/reader-discount'
 
 export async function generateMetadata({ params }: { params: Promise<{ pair: string }> }): Promise<Metadata> {
   const { pair } = await params
@@ -75,6 +80,11 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
   const nova = novaCopy(`${a.slug}-vs-${b.slug}`)
   // Flag on: the CTA replaces the page's other Daily Bot forms, so there is one inline signup.
   const cta = newsletterCtaEnabled()
+  const readerOffers = readerDiscountsFor([a.slug, b.slug])
+  const perfos = a.slug === 'perfos' ? a : b.slug === 'perfos' ? b : null
+  const perfosAffiliate = perfos
+    ? servesAffiliateLink(perfos.slug, perfos.affiliate.affiliateUrl, perfos.affiliate.status)
+    : false
 
   return (
     <article className="space-y-8">
@@ -89,6 +99,15 @@ export default async function ComparePage({ params }: { params: Promise<{ pair: 
         </div>
         <h1 className="min-w-0 font-bold text-5xl leading-tight">{heading}</h1>
       </div>
+      <ReaderDiscountList offers={readerOffers} />
+      {perfos ? (
+        <p>
+          <OutboundLink slug="perfos" affiliate={perfosAffiliate} className="inline-flex min-h-12 items-center font-semibold underline">
+            Visit PerfOS
+          </OutboundLink>
+          <AffiliateDisclosure affiliate={perfosAffiliate} vendor="PerfOS" />
+        </p>
+      ) : null}
       {view ? (
         <CuratedBody view={view} ctaPath={cta ? path : null} />
       ) : (
