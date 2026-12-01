@@ -1,0 +1,124 @@
+
+> bestbotfor@0.1.0 prebuild
+> tsx scripts/prepare-clerk-shell.ts && tsx scripts/prepare-db.ts && tsx scripts/build-catalog-fallback.ts
+
+DB guard: VERCEL_ENV=unset, DB host local file
+DB guard: VERCEL_ENV=unset, DB host local file
+Seeded 300 tools and 17 tasks. Scores inserted 112, updated 0, removed 0. Pros and cons inserted 830, updated 0, removed 0.
+DB guard: VERCEL_ENV=unset, DB host local file
+DB guard: VERCEL_ENV=unset, DB host local file
+Seeded 300 tools and 17 tasks. Scores inserted 112, updated 0, removed 0. Pros and cons inserted 830, updated 0, removed 0.
+Catalog fallback database built.
+
+> bestbotfor@0.1.0 build
+> next build
+
+▲ Next.js 16.4.1 (Turbopack)
+✓ Running next.config.ts took 25ms
+- Experiments (use with caution):
+  ✓ inlineCss
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1538ms
+  Running TypeScript ...
+  Finished TypeScript in 2.1s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/19) ...
+  Generating static pages using 7 workers (4/19) 
+  Generating static pages using 7 workers (9/19) 
+  Generating static pages using 7 workers (14/19) 
+sitemap catalog unavailable Error
+✓ Generating static pages using 7 workers (19/19) in 406ms
+Turbopack build encountered 1 warning:
+./src/lib/catalog-fallback-db.ts:33:8
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m31 |[0m  */
+  [90m32 |[0m [36mexport[0m [36mfunction[0m openCatalogFallbackDb(source: string = [33mCATALOG_FALLBACK_FILE[0m, workDir: str...
+[33m[1m>[0m [90m33 |[0m   [36mif[0m (!existsSync(source)) [36mreturn[0m [36mnull[0m
+  [90m   |[0m        [33m[1m^^^^^^^^^^^^^^^^^^[0m
+  [90m34 |[0m   [90m// One file per process; removed on exit so long-lived self-hosted servers don't leave c...[0m
+  [90m35 |[0m   [36mconst[0m copy = path.join(workDir, [32m`bbf-catalog-fallback-[0m${process.pid[32m}.db`[0m)
+  [90m36 |[0m   [36mif[0m (!existsSync(copy)) {
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.existsSync(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  App Route:
+    ./src/lib/catalog-fallback-db.ts
+    ./src/lib/catalog.ts
+    ./src/app/llms.txt/route.ts
+
+  Server Component:
+    ./src/lib/catalog-fallback-db.ts
+    ./src/lib/catalog.ts
+    ./src/app/page.tsx
+
+
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /[...slug]
+├ ƒ /about
+├ ƒ /admin
+├ ƒ /admin/affiliates
+├ ƒ /admin/mfa-required
+├ ƒ /admin/signups
+├ ƒ /admin/signups/export
+├ ƒ /admin/signups/login
+├ ƒ /admin/signups/login/submit
+├ ƒ /admin/signups/logout
+├ ƒ /admin/sponsors
+├ ƒ /ai-loadout
+├ ƒ /alternatives
+├ ƒ /alternatives/[tool]
+├ ƒ /api/cron/data-retention
+├ ƒ /api/og
+├ ƒ /api/sponsor/checkout
+├ ƒ /api/stripe/webhook
+├ ƒ /best
+├ ƒ /best/[task]
+├ ƒ /best/[task]/free
+├ ƒ /catalog-reject
+├ ƒ /compare
+├ ƒ /compare/[pair]
+├ ƒ /deals
+├ ƒ /disclosure
+├ ƒ /go/[slug]
+├ ƒ /go/s/[placementId]
+├ ƒ /guides/[slug]
+├ ƒ /how-user-ratings-work
+├ ƒ /how-we-rate
+├ ƒ /llms-full.txt
+├ ƒ /llms.txt
+├ ƒ /members
+├ ƒ /newsletter
+├ ƒ /pricing
+├ ƒ /privacy
+├ ƒ /result
+├ ƒ /review-guidelines
+├ ƒ /robots.txt
+├ ƒ /search
+├ ƒ /sign-in/[[...sign-in]]
+├ ƒ /sign-up/[[...sign-up]]
+├ ƒ /sitemap.xml
+├ ƒ /sponsor
+├ ƒ /sponsor/cancel
+├ ƒ /sponsor/success
+├ ƒ /terms
+├ ƒ /tools
+└ ƒ /tools/[slug]
+
+
+ƒ Proxy (Middleware)
+
+ƒ  (Dynamic)  server-rendered on demand
+
