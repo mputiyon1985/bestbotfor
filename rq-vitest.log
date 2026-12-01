@@ -1,0 +1,19 @@
+
+> bestbotfor@0.1.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.5 /workspace/bbf-rq-combo
+
+
+ Test Files  184 passed | 1 skipped (185)
+      Tests  1115 passed | 1 skipped (1116)
+   Start at  19:32:10
+   Duration  19.74s (tests 67%, import 27%, setup 4%, transform 2%, worker 1%)
+
+    Isolate  185 workers spawned · ~81ms startup each (spawn + environment, per file)
+             at least ~2.07s faster with isolate: false — reuses workers across files instead of one per file
+
