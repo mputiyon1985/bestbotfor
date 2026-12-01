@@ -9,6 +9,7 @@ import { Breadcrumbs } from '@/components/breadcrumbs'
 import { ProsConsSection, ScoreSection } from '@/components/editorial'
 import { JsonLd } from '@/components/json-ld'
 import { AffiliateDisclosure, AffiliatePageNotice } from '@/components/affiliate-disclosure'
+import { ReaderDiscountNote } from '@/components/reader-discount'
 import { OutboundLink } from '@/components/outbound-link'
 import { ToolLogo } from '@/components/tool-logo'
 import { comparePairSeeds } from '@/data/catalog'
@@ -20,6 +21,7 @@ import { isUnsafeCatalogSlug } from '@/lib/catalog-path'
 import { pageMetadata } from '@/lib/metadata'
 import { slugSchema } from '@/lib/validation'
 import { toolMetaDescription, toolMetaTitle } from '@/lib/tool-meta'
+import { readerDiscountFor } from '@/lib/reader-discount'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
@@ -58,6 +60,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     { name: tool.name, path: `/tools/${tool.slug}` },
   ]
   const partnerName = new Map(partners.map((item) => [item.slug, item.name]))
+  const readerOffer = readerDiscountFor(tool.slug)
 
   return (
     <article className="min-w-0 space-y-8 break-words">
@@ -86,6 +89,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         </OutboundLink>
       </p>
       <AffiliateDisclosure affiliate={servesAffiliateLink(tool.slug, tool.affiliate.affiliateUrl, tool.affiliate.status)} vendor={tool.vendor} />
+      {readerOffer ? <ReaderDiscountNote offer={readerOffer} /> : null}
       {toolDeals.views.length > 0 ? (
         <section aria-labelledby="tool-deals" className="space-y-3" data-tool-deals>
           <h2 id="tool-deals" className="font-semibold text-2xl">Member deal</h2>

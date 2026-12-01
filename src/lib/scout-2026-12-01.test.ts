@@ -146,8 +146,13 @@ describe('bot scout 2026-12-01', () => {
       expect(tool.url.startsWith('https://'), slug).toBe(true)
       expect(tool.url, slug).not.toMatch(/\/go(\/|$)/)
       expect(tool.url.includes('?'), slug).toBe(false)
-      expect(tool.allowedHosts, slug).toEqual([new URL(tool.url).hostname])
-      expect(tool.affiliate.affiliateUrl, slug).toBeUndefined()
+      if (slug === 'gen-new') {
+        expect(tool.allowedHosts, slug).toEqual(['gen.new', 'gen.new/r/C3XulvleKgt0'])
+        expect(tool.affiliate.affiliateUrl, slug).toBe('https://gen.new/r/C3XulvleKgt0')
+      } else {
+        expect(tool.allowedHosts, slug).toEqual([new URL(tool.url).hostname])
+        expect(tool.affiliate.affiliateUrl, slug).toBeUndefined()
+      }
       expect(unratedSlugs, slug).toContain(slug)
       const copy = tool.shortDesc + ' ' + tool.longDesc
       expect(copy, slug).not.toMatch(/the scout found|catalog URL|sourced from|query string|hand-off|handoff/i)
@@ -1025,23 +1030,49 @@ describe('bot scout 2026-12-01', () => {
     }
   })
 
-  it('leaves every new tool on the empty affiliate and does not change the approved set', () => {
-    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma'])
-    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(19)
-    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'writesonic', 'lovable'])
+  it('leaves the unwired new tools on the empty affiliate and adds Gen.new to the approved set', () => {
+    const wired = ['gen-new'] as const
+    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'gen-new', 'burncaps', 'joonoo-art', 'perfos'])
+    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(23)
+    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'gen-new', 'burncaps', 'joonoo-art', 'perfos', 'writesonic', 'lovable'])
     for (const slug of SLUGS) {
+      if ((wired as readonly string[]).includes(slug)) continue
       expect(APPROVED_ACTIVE_AFFILIATES, slug).not.toContain(slug)
       expect(PREPARED_AFFILIATE_SLUGS as readonly string[], slug).not.toContain(slug)
       expect(seed(slug).affiliate, slug).toEqual(NONE)
       expect(servesAffiliateLink(slug, null, seed(slug).affiliate.status), slug).toBe(false)
     }
+    expect(seed('gen-new').affiliate).toEqual({
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '40% of the first 2 months.',
+      affiliateUrl: 'https://gen.new/r/C3XulvleKgt0',
+    })
+    expect(seed('gen-new').allowedHosts).toEqual(['gen.new', 'gen.new/r/C3XulvleKgt0'])
+    expect(servesAffiliateLink('gen-new', 'https://gen.new/r/C3XulvleKgt0', 'active')).toBe(true)
+    expect(servesAffiliateLink('gen-new', 'https://gen.new/r/C3XulvleKgt0', 'inactive')).toBe(false)
+    expect(servesAffiliateLink('gen-new', 'https://gen.new/', 'active')).toBe(false)
     const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
     const scoutBlock = catalog.slice(catalog.indexOf('Bot scout 2026-12-01'))
-    expect(scoutBlock).not.toContain('affiliateUrl')
-    expect(scoutBlock).not.toContain('camp_id')
-    expect(scoutBlock).not.toContain('rel="sponsored"')
-    expect(scoutBlock).not.toMatch(/status: 'active'/)
-    expect(scoutBlock).not.toMatch(/\?ref=|\?via=|utm_/)
+    const cuts = [
+      ["// affiliate: approved and seeded active. Tracking URL https://gen.new/r/C3XulvleKgt0", "slug: 'localinbox'"],
+    ] as const
+    let withoutWired = scoutBlock
+    for (const [startMark, endSlug] of cuts) {
+      const start = withoutWired.indexOf(startMark)
+      const end = withoutWired.indexOf(endSlug)
+      expect(start, startMark).toBeGreaterThan(-1)
+      expect(end, endSlug).toBeGreaterThan(start)
+      withoutWired = withoutWired.slice(0, start) + withoutWired.slice(end)
+    }
+    expect(withoutWired).not.toContain('affiliateUrl')
+    expect(withoutWired).not.toContain('camp_id')
+    expect(withoutWired).not.toContain('rel="sponsored"')
+    expect(withoutWired).not.toMatch(/status: 'active'/)
+    expect(withoutWired).not.toMatch(/\?ref=|\?via=|utm_/)
+    expect(scoutBlock).toContain('https://gen.new/r/C3XulvleKgt0')
     expect(scoutBlock).not.toContain('BLACKFRIDAY')
     expect(scoutBlock).toContain('SCOUTED_2026_12_01')
   })

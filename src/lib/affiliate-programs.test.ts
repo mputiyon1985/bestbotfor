@@ -41,11 +41,15 @@ const LIVE_AFFILIATE_URLS = {
   nexscope: 'https://www.nexscope.ai/?fpr=mark-c56b83',
   clipflux: 'https://clipflux.ai?via=mark',
   aisma: 'https://www.aisma.ai/p?via=mark-a3a5bf',
+  'gen-new': 'https://gen.new/r/C3XulvleKgt0',
+  burncaps: 'https://burncaps.app/?ref=bestbotfor',
+  'joonoo-art': 'https://joonoo.art/v/AA044157',
+  perfos: 'https://perfos.pl/en/start?src=bestbotfor',
 } as const
 
 describe('approved affiliate programs', () => {
   it('activates only the approved slugs and stores their exact tracking links', () => {
-    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma'])
+    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'gen-new', 'burncaps', 'joonoo-art', 'perfos'])
     for (const tool of toolSeeds) {
       const approved = (APPROVED_ACTIVE_AFFILIATES as readonly string[]).includes(tool.slug)
       if (!approved) {
@@ -80,8 +84,20 @@ describe('approved affiliate programs', () => {
     expect(read('src/data/deals.seed.ts')).not.toContain("toolSlug: 'snapdub'")
     expect(toolSeeds.find((tool) => tool.slug === 'authoric-ai')?.affiliate.commissionNote).toBe('33% lifetime recurring.')
     expect(read('src/data/deals.seed.ts')).not.toContain("toolSlug: 'authoric-ai'")
-    expect(toolSeeds.find((tool) => tool.slug === 'deed-page')?.affiliate.commissionNote).toBeNull()
+    expect(toolSeeds.find((tool) => tool.slug === 'deed-page')?.affiliate.commissionNote).toBe(
+      "50% of net cash for 12 months after the referred customer's first payment",
+    )
     expect(read('src/data/deals.seed.ts')).not.toContain("toolSlug: 'deed-page'")
+    expect(toolSeeds.find((tool) => tool.slug === 'gen-new')?.affiliate.commissionNote).toBe('40% of the first 2 months.')
+    expect(read('src/data/deals.seed.ts')).not.toContain("toolSlug: 'gen-new'")
+    expect(toolSeeds.find((tool) => tool.slug === 'burncaps')?.affiliate.commissionNote).toBe('30% recurring.')
+    expect(read('src/data/deals.seed.ts')).not.toContain("toolSlug: 'burncaps'")
+    expect(toolSeeds.find((tool) => tool.slug === 'joonoo-art')?.affiliate.commissionNote).toBe('20% for 90 days.')
+    expect(read('src/data/deals.seed.ts')).not.toContain("toolSlug: 'joonoo-art'")
+    expect(toolSeeds.find((tool) => tool.slug === 'perfos')?.affiliate.commissionNote).toBe(
+      "50% of each referred customer's first payment, plus 10% of their payments for the following 6 months (net amount actually paid)",
+    )
+    expect(read('src/data/deals.seed.ts')).not.toContain("toolSlug: 'perfos'")
     expect(toolSeeds.find((tool) => tool.slug === 'nexscope')?.affiliate.commissionNote).toBe('50% of the first charge.')
     expect(read('src/data/deals.seed.ts')).not.toContain("toolSlug: 'nexscope'")
     expect(toolSeeds.find((tool) => tool.slug === 'clipflux')?.affiliate.commissionNote).toBe('20% for 12 months.')
@@ -202,11 +218,15 @@ describe('affiliate disclosure and ops', () => {
     expect(html).toContain('Nexscope — active')
     expect(html).toContain('ClipFlux — active')
     expect(html).toContain('Aisma — active')
-    expect(html.match(/— active/g)).toHaveLength(19)
+    expect(html).toContain('Gen.new — active')
+    expect(html).toContain('Burncaps — active')
+    expect(html).toContain('Joonoo.art — active')
+    expect(html).toContain('PerfOS — active')
+    expect(html.match(/— active/g)).toHaveLength(23)
     expect(html).toContain('Writesonic — switched off')
     expect(html).toContain('Lovable (Impact) — switched off')
     expect(html).toContain('switched off')
-    for (const name of ['ElevenLabs', 'Synthesia', 'Descript', 'Murf', 'Papermark', 'DocsAlot', 'Sendr', 'Julius AI', 'Context.dev', 'Videco', 'getimg.ai', 'Rankfender 3.0', 'Polylane', 'SnapDub', 'Authoric AI', 'deed.page', 'Nexscope', 'ClipFlux', 'Aisma', 'Writesonic', 'Lovable']) {
+    for (const name of ['ElevenLabs', 'Synthesia', 'Descript', 'Murf', 'Papermark', 'DocsAlot', 'Sendr', 'Julius AI', 'Context.dev', 'Videco', 'getimg.ai', 'Rankfender 3.0', 'Polylane', 'SnapDub', 'Authoric AI', 'deed.page', 'Nexscope', 'ClipFlux', 'Aisma', 'Gen.new', 'Burncaps', 'Joonoo.art', 'PerfOS', 'Writesonic', 'Lovable']) {
       expect(html).toContain(name)
     }
     for (const file of ['src/app/best/[task]/page.tsx', 'src/app/tools/[slug]/page.tsx', 'src/app/result/page.tsx']) {

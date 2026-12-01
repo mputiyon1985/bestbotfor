@@ -15858,7 +15858,7 @@ export const toolSeeds: ToolSeed[] = [
   }),
   // Bot scout 2026-11-21. Unrated: no editorial score, pros or cons until Forge rubric review.
   // Scout ratings stay in the comments and are not shown.
-  // All two hundred use the empty affiliate. Eight vendors publish a partner program: VI Engine, Selects, ClipSonic, Burncaps, AI Context Flow, AEO Action, Ownbox and Faceless Kit. No BestBotFor tracking link is stored.
+  // All two hundred use the empty affiliate. Seven vendors publish a partner program and are not wired: VI Engine, Selects, ClipSonic, AI Context Flow, AEO Action, Ownbox and Faceless Kit. Burncaps is approved and seeded active with a BestBotFor tracking link. No tracking link is stored for the unwired vendors.
   // No BestBotFor sponsorship is recorded.
   // Public vendor offers are not stored as deals. Promo codes are not stored. No /go tracking link is stored.
   // Games is a task category, not a tool category. WASD Engine builds games, so it is Game development. Vaticin is an agent tournament, so it is Agent builder. RuneTranslate is a local game translator, so it is Development.
@@ -16755,14 +16755,14 @@ export const toolSeeds: ToolSeed[] = [
     fits: [],
     affiliate: none,
   }),
-  // scout 2026-11-21 | category: Video editing | scout rating 3.7 (not shown) | launch: 2026-11-18 to 2026-11-21 (There's An AI For That 'just released'; launch date not stated on the tool's site) | affiliate not seeded. Sponsorship unknown.
+  // affiliate: approved and seeded active. Tracking URL https://burncaps.app/?ref=bestbotfor. The allowlist pins that query on the empty path. /go/burncaps sends that URL and does not add other parameters. Commission is 30% recurring. Network is unset, so no SubID is added. Every placement that carries this link is labeled Ad.
   tool({
     slug: 'burncaps',
     addedAt: SCOUTED_2026_11_21,
     name: 'Burncaps',
     vendor: 'Burncaps',
     url: 'https://burncaps.app/',
-    allowedHosts: ['burncaps.app'],
+    allowedHosts: ['burncaps.app', 'burncaps.app/?ref=bestbotfor'],
     category: 'Video editing',
     shortDesc: 'Burncaps turns long videos into ranked, captioned 9:16 clips instantly, offering a free plan with 2 videos every 30 days (no watermark, no sign-up) and Pro plans for unlimited clips and captions.',
     longDesc:
@@ -16773,8 +16773,17 @@ export const toolSeeds: ToolSeed[] = [
     skillLevel: 'beginner',
     platforms: ['Web'],
     lastVerifiedAt: SCOUTED_2026_11_21,
-    fits: [],
-    affiliate: none,
+    fits: [
+      { task: 'video', score: 76, notes: 'Turns long videos into ranked, captioned 9:16 clips instantly.' },
+    ],
+    affiliate: {
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '30% recurring.',
+      affiliateUrl: 'https://burncaps.app/?ref=bestbotfor',
+    },
   }),
   // scout 2026-11-21 | category: Chat assistant | scout rating 3.7 (not shown) | launch: 2026-11-18 to 2026-11-21 (There's An AI For That 'just released'; launch date not stated on the tool's site) | affiliate not seeded. Sponsorship unknown.
   tool({
@@ -24249,7 +24258,7 @@ export const toolSeeds: ToolSeed[] = [
 
   // Bot scout 2026-11-30. Unrated: no editorial score, pros or cons until Forge rubric review.
   // Scout ratings stay in the comments and are not shown. Ratings above 3.9 are capped at 3.9. Unknowns stay unknown.
-  // 256 of these 259 use the empty affiliate. Authoric AI, deed.page, and Nexscope are approved and seeded active with BestBotFor tracking links. Vendors that publish a partner program and are not wired: ContentIn, Contral, Daydream, Bifura, Finseo, Joonoo.art, Wiredesk, Granular, ReBillion. No tracking link is stored for those.
+  // 255 of these 259 use the empty affiliate. Authoric AI, deed.page, Nexscope, and Joonoo.art are approved and seeded active with BestBotFor tracking links. Vendors that publish a partner program and are not wired: ContentIn, Contral, Daydream, Bifura, Finseo, Wiredesk, Granular, ReBillion. No tracking link is stored for those.
   // No BestBotFor sponsorship is recorded.
   // Public vendor offers are not stored as deals. Promo codes are not stored. No /go tracking link is stored.
   // Every tool in this batch uses a missing logo row.
@@ -25043,7 +25052,7 @@ export const toolSeeds: ToolSeed[] = [
     affiliate: none,
   }),
   // scout 2026-11-30 | category: Agent builder | scout rating 3.8 (not shown) | launch: 2026-11-23 to 2026-11-30 (There's An AI For That 'just released'; launch date not stated on the tool's site) | Sponsorship unknown.
-  // affiliate: approved and seeded active. Tracking URL https://deed.page/?ref=aff-mk6svt3s. The allowlist pins that query on the empty path. /go/deed-page sends that URL and does not add other parameters. No commission terms were given. Network is unset, so no SubID is added.
+  // affiliate: approved and seeded active. Tracking URL https://deed.page/?ref=aff-mk6svt3s. The allowlist pins that query on the empty path. /go/deed-page sends that URL and does not add other parameters. Commission is 50% of net cash for 12 months after the referred customer's first payment. Network is unset, so no SubID is added.
   tool({
     slug: 'deed-page',
     addedAt: SCOUTED_2026_11_30,
@@ -25067,7 +25076,7 @@ export const toolSeeds: ToolSeed[] = [
       network: null,
       sourceUrl: null,
       status: 'active',
-      commissionNote: null,
+      commissionNote: '50% of net cash for 12 months after the referred customer\'s first payment',
       affiliateUrl: 'https://deed.page/?ref=aff-mk6svt3s',
     },
   }),
@@ -27549,14 +27558,14 @@ export const toolSeeds: ToolSeed[] = [
     fits: [],
     affiliate: none,
   }),
-  // scout 2026-11-30 | category: Images | scout rating 3.5 (not shown) | launch: 2026-11-24 (Show HN) | affiliate not seeded. Sponsorship unknown.
+  // affiliate: approved and seeded active. Tracking URL https://joonoo.art/v/AA044157. Official site stays https://joonoo.art/create-comic; the allowlist pins /v/AA044157. /go/joonoo-art and /go/joonoo send that URL and do not add other parameters. Commission is 20% for 90 days. Network is unset, so no SubID is added.
   tool({
     slug: 'joonoo-art',
     addedAt: SCOUTED_2026_11_30,
     name: 'Joonoo.art',
     vendor: 'Joonoo.art',
     url: 'https://joonoo.art/create-comic',
-    allowedHosts: ['joonoo.art'],
+    allowedHosts: ['joonoo.art', 'joonoo.art/v/AA044157'],
     category: 'Images',
     shortDesc: 'Turn your family into comic book heroes with AI-generated personalized comic books and picture books from a single family photo.',
     longDesc:
@@ -27568,7 +27577,14 @@ export const toolSeeds: ToolSeed[] = [
     platforms: ['Web'],
     lastVerifiedAt: SCOUTED_2026_11_30,
     fits: [],
-    affiliate: none,
+    affiliate: {
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '20% for 90 days.',
+      affiliateUrl: 'https://joonoo.art/v/AA044157',
+    },
   }),
   // scout 2026-11-30 | category: Automation | scout rating 3.5 (not shown) | launch: 2026-11-23 to 2026-11-30 (There's An AI For That 'just released'; launch date not stated on the tool's site) | affiliate not seeded. Sponsorship unknown.
   tool({
@@ -29724,7 +29740,7 @@ export const toolSeeds: ToolSeed[] = [
 
   // Bot scout 2026-11-30, part B. Unrated: no editorial score, pros or cons until Forge rubric review.
   // Scout ratings stay in the comments and are not shown. Ratings above 3.9 are capped at 3.9. Unknowns stay unknown.
-  // 256 of these 258 use the empty affiliate. ClipFlux and Aisma are approved and seeded active with BestBotFor tracking links. Vendors that publish a partner program and are not wired: 3way.social, EcomEye, Hala AI, Linger, Pan AI, PerfOS, Play Policy Checker, Proofable, QA.tech, SurgeShorts, ClothesMorph, Backdoor, Cinemation, FreshStore, iBoomto AI, Namova, Rendergrid, Mesakem. No tracking link is stored for those.
+  // 255 of these 258 use the empty affiliate. ClipFlux, Aisma, and PerfOS are approved and seeded active with BestBotFor tracking links. Vendors that publish a partner program and are not wired: 3way.social, EcomEye, Hala AI, Linger, Pan AI, Play Policy Checker, Proofable, QA.tech, SurgeShorts, ClothesMorph, Backdoor, Cinemation, FreshStore, iBoomto AI, Namova, Rendergrid, Mesakem. No tracking link is stored for those.
   // No BestBotFor sponsorship is recorded.
   // Public vendor offers are not stored as deals. Promo codes are not stored. No /go tracking link is stored.
   // Every tool in this batch uses a missing logo row.
@@ -30697,14 +30713,14 @@ export const toolSeeds: ToolSeed[] = [
     fits: [],
     affiliate: none,
   }),
-  // scout 2026-11-30 | category: Automation | scout rating 3.2 (not shown) | launch: 2026-11-24 (Product Hunt) | affiliate not seeded. Sponsorship unknown.
+  // affiliate: approved and seeded active. Tracking URL https://perfos.pl/en/start?src=bestbotfor. The allowlist pins that query on /en/start. /go/perfos sends that URL and does not add other parameters. Commission is 50% of each referred customer's first payment, plus 10% of their payments for the following 6 months (net amount actually paid). Payouts are monthly via PayPal. Network is unset, so no SubID is added. Reader discount code BESTBOTFOR10 is 10% off the first payment for new customers.
   tool({
     slug: 'perfos',
     addedAt: SCOUTED_2026_11_30,
     name: 'PerfOS',
     vendor: 'PerfOS',
     url: 'https://perfos.pl',
-    allowedHosts: ['perfos.pl'],
+    allowedHosts: ['perfos.pl', 'perfos.pl/en/start?src=bestbotfor'],
     category: 'Automation',
     shortDesc: 'PerfOS is an AI-powered tool that creates, launches, and optimizes Meta (Facebook/Instagram) ads 24/7. It generates ad creatives and copy, and its Autopilot feature pauses underperforming ads daily.',
     longDesc:
@@ -30716,7 +30732,14 @@ export const toolSeeds: ToolSeed[] = [
     platforms: ['Web'],
     lastVerifiedAt: SCOUTED_2026_11_30,
     fits: [],
-    affiliate: none,
+    affiliate: {
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '50% of each referred customer\'s first payment, plus 10% of their payments for the following 6 months (net amount actually paid)',
+      affiliateUrl: 'https://perfos.pl/en/start?src=bestbotfor',
+    },
   }),
   // scout 2026-11-30 | category: Development | scout rating 3.2 (not shown) | launch: 2026-11-24 (Product Hunt) | affiliate not seeded. Sponsorship unknown.
   tool({
@@ -35168,7 +35191,7 @@ export const toolSeeds: ToolSeed[] = [
 
   // Bot scout 2026-12-01. Unrated: no editorial score, pros or cons until Forge rubric review.
   // Scout ratings stay in the comments and are not shown. Ratings above 3.9 are capped at 3.9. Unknowns stay unknown.
-  // All 103 use the empty affiliate. Vendors that publish a partner program: Gen.new, Vantera, Hasmord, Conviction, LLPRO. No BestBotFor tracking link is stored.
+  // 102 of these 103 use the empty affiliate. Gen.new is approved and seeded active with a BestBotFor tracking link. Vendors that publish a partner program and are not wired: Vantera, Hasmord, Conviction, LLPRO. No tracking link is stored for those.
   // No BestBotFor sponsorship is recorded.
   // Public vendor offers are not stored as deals. Promo codes are not stored. No /go tracking link is stored.
   // Every tool in this batch uses a missing logo row.
@@ -35343,14 +35366,14 @@ export const toolSeeds: ToolSeed[] = [
     fits: [],
     affiliate: none,
   }),
-  // scout 2026-12-01 | category: AI video | scout rating 3.8 (not shown) | launch: 2026-12-01 (Product Hunt) | affiliate not seeded. Sponsorship unknown.
+  // affiliate: approved and seeded active. Tracking URL https://gen.new/r/C3XulvleKgt0. The allowlist pins that path. /go/gen-new sends that URL and does not add other parameters. Commission is 40% of the first 2 months. Network is unset, so no SubID is added. The issued path returns 404 to HEAD and 200 to GET (a server quirk); link checks use GET for this URL only.
   tool({
     slug: 'gen-new',
     addedAt: SCOUTED_2026_12_01,
     name: 'Gen.new',
     vendor: 'Gen.new',
     url: 'https://gen.new',
-    allowedHosts: ['gen.new'],
+    allowedHosts: ['gen.new', 'gen.new/r/C3XulvleKgt0'],
     category: 'AI video',
     shortDesc: 'Gen.new is an all-in-one AI creative platform combining image generation, video generation, and AI chat with access to multiple models like GPT, Claude, Gemini, and more.',
     longDesc:
@@ -35362,7 +35385,14 @@ export const toolSeeds: ToolSeed[] = [
     platforms: ['Web'],
     lastVerifiedAt: SCOUTED_2026_12_01,
     fits: [],
-    affiliate: none,
+    affiliate: {
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '40% of the first 2 months.',
+      affiliateUrl: 'https://gen.new/r/C3XulvleKgt0',
+    },
   }),
   // scout 2026-12-01 | category: Productivity | scout rating 3.8 (not shown) | launch: 2026-12-01 (Show HN) | affiliate not seeded. Sponsorship unknown.
   tool({
@@ -37358,6 +37388,8 @@ export const comparePairSeeds: ReadonlyArray<readonly [string, string]> = [
   ['framer', 'webflow'],
   ['jasper', 'writesonic'],
   ['descript', 'runway'],
+  ['perfos', 'playad'],
+  ['perfos', 'adsgroom'],
   ['granola', 'fathom'],
   ['fathom', 'fireflies'],
   ['lovable', 'v0'],

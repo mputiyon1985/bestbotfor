@@ -307,6 +307,7 @@ describe('bot scout 2026-11-30', () => {
         'authoric-ai': { affiliateUrl: 'https://authoric.ai/?ref=markputiyo50', allowedHosts: ['authoricai.com', 'authoric.ai/?ref=markputiyo50'] },
         'deed-page': { affiliateUrl: 'https://deed.page/?ref=aff-mk6svt3s', allowedHosts: ['deed.page', 'deed.page/?ref=aff-mk6svt3s'] },
         nexscope: { affiliateUrl: 'https://www.nexscope.ai/?fpr=mark-c56b83', allowedHosts: ['www.nexscope.ai', 'www.nexscope.ai/?fpr=mark-c56b83'] },
+        'joonoo-art': { affiliateUrl: 'https://joonoo.art/v/AA044157', allowedHosts: ['joonoo.art', 'joonoo.art/v/AA044157'] },
       } as const
       expect(unratedSlugs, slug).toContain(slug)
       const copy = tool.shortDesc + ' ' + tool.longDesc
@@ -1152,11 +1153,11 @@ describe('bot scout 2026-11-30', () => {
     }
   })
 
-  it('leaves the unwired new tools on the empty affiliate and adds Authoric AI, deed.page, and Nexscope to the approved set', () => {
-    const wired = ['authoric-ai', 'deed-page', 'nexscope'] as const
-    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma'])
-    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(19)
-    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'writesonic', 'lovable'])
+  it('leaves the unwired new tools on the empty affiliate and adds Authoric AI, deed.page, Nexscope, and Joonoo.art to the approved set', () => {
+    const wired = ['authoric-ai', 'deed-page', 'nexscope', 'joonoo-art'] as const
+    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'gen-new', 'burncaps', 'joonoo-art', 'perfos'])
+    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(23)
+    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'gen-new', 'burncaps', 'joonoo-art', 'perfos', 'writesonic', 'lovable'])
     for (const slug of SLUGS) {
       if ((wired as readonly string[]).includes(slug)) continue
       expect(APPROVED_ACTIVE_AFFILIATES, slug).not.toContain(slug)
@@ -1181,7 +1182,7 @@ describe('bot scout 2026-11-30', () => {
       network: null,
       sourceUrl: null,
       status: 'active',
-      commissionNote: null,
+      commissionNote: "50% of net cash for 12 months after the referred customer's first payment",
       affiliateUrl: 'https://deed.page/?ref=aff-mk6svt3s',
     })
     expect(seed('deed-page').allowedHosts).toEqual(['deed.page', 'deed.page/?ref=aff-mk6svt3s'])
@@ -1200,6 +1201,18 @@ describe('bot scout 2026-11-30', () => {
     expect(servesAffiliateLink('nexscope', 'https://www.nexscope.ai/?fpr=mark-c56b83', 'active')).toBe(true)
     expect(servesAffiliateLink('nexscope', 'https://www.nexscope.ai/?fpr=mark-c56b83', 'inactive')).toBe(false)
     expect(servesAffiliateLink('nexscope', 'https://www.nexscope.ai/', 'active')).toBe(false)
+    expect(seed('joonoo-art').affiliate).toEqual({
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '20% for 90 days.',
+      affiliateUrl: 'https://joonoo.art/v/AA044157',
+    })
+    expect(seed('joonoo-art').allowedHosts).toEqual(['joonoo.art', 'joonoo.art/v/AA044157'])
+    expect(servesAffiliateLink('joonoo-art', 'https://joonoo.art/v/AA044157', 'active')).toBe(true)
+    expect(servesAffiliateLink('joonoo-art', 'https://joonoo.art/v/AA044157', 'inactive')).toBe(false)
+    expect(servesAffiliateLink('joonoo-art', 'https://joonoo.art/create-comic', 'active')).toBe(false)
     const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
     const scoutBlock = catalog.slice(catalog.indexOf('Bot scout 2026-11-30'))
     const cuts = [
@@ -1208,6 +1221,9 @@ describe('bot scout 2026-11-30', () => {
       ["// affiliate: approved and seeded active. Tracking URL https://www.nexscope.ai/?fpr=mark-c56b83", "slug: 'ningal-app-generator'"],
       ["// affiliate: approved and seeded active. Tracking URL https://clipflux.ai?via=mark", "slug: 'clothesmorph'"],
       ["// affiliate: approved and seeded active. Tracking URL https://www.aisma.ai/p?via=mark-a3a5bf", "slug: 'alineo'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://joonoo.art/v/AA044157", "slug: 'kinetik'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://perfos.pl/en/start?src=bestbotfor", "slug: 'play-policy-checker'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://gen.new/r/C3XulvleKgt0", "slug: 'localinbox'"],
     ] as const
     let withoutWired = scoutBlock
     for (const [startMark, endSlug] of [...cuts].reverse()) {
@@ -1225,6 +1241,7 @@ describe('bot scout 2026-11-30', () => {
     expect(scoutBlock).toContain('https://authoric.ai/?ref=markputiyo50')
     expect(scoutBlock).toContain('https://deed.page/?ref=aff-mk6svt3s')
     expect(scoutBlock).toContain('https://www.nexscope.ai/?fpr=mark-c56b83')
+    expect(scoutBlock).toContain('https://joonoo.art/v/AA044157')
     expect(scoutBlock).not.toContain('BLACKFRIDAY')
     expect(scoutBlock).toContain('SCOUTED_2026_11_30')
   })

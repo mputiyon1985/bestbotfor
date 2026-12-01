@@ -95,6 +95,24 @@ describe('outbound UTMs', () => {
     expect(withOutboundUtm(aisma, 'direct')).toBe(aisma)
     expect(withOutboundUtm(aisma, 'tool')).toBe(aisma)
     expect(withOutboundUtm('https://aisma.ai/developers', 'direct')).toContain('utm_source=bestbotfor')
+    const genNew = 'https://gen.new/r/C3XulvleKgt0'
+    expect(withOutboundUtm(genNew, 'direct')).toBe(genNew)
+    expect(withOutboundUtm(genNew, 'tool')).toBe(genNew)
+    expect(withOutboundUtm('https://gen.new/r/C3XulvleKgt0?x=1', 'direct')).toBe(genNew)
+    expect(withOutboundUtm('https://gen.new/', 'direct')).toContain('utm_source=bestbotfor')
+    const burncaps = 'https://burncaps.app/?ref=bestbotfor'
+    expect(withOutboundUtm(burncaps, 'direct')).toBe(burncaps)
+    expect(withOutboundUtm(burncaps, 'tool')).toBe(burncaps)
+    expect(withOutboundUtm('https://burncaps.app/', 'direct')).toContain('utm_source=bestbotfor')
+    const joonoo = 'https://joonoo.art/v/AA044157'
+    expect(withOutboundUtm(joonoo, 'direct')).toBe(joonoo)
+    expect(withOutboundUtm(joonoo, 'tool')).toBe(joonoo)
+    expect(withOutboundUtm('https://joonoo.art/v/AA044157?x=1', 'direct')).toBe(joonoo)
+    expect(withOutboundUtm('https://joonoo.art/create-comic', 'direct')).toContain('utm_source=bestbotfor')
+    const perfos = 'https://perfos.pl/en/start?src=bestbotfor'
+    expect(withOutboundUtm(perfos, 'direct')).toBe(perfos)
+    expect(withOutboundUtm(perfos, 'tool')).toBe(perfos)
+    expect(withOutboundUtm('https://perfos.pl/', 'direct')).toContain('utm_source=bestbotfor')
   })
 
   it('keeps the host', () => {

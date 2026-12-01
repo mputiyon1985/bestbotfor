@@ -119,7 +119,7 @@ describe('catalog freshness 2026-11-16', () => {
   })
 
   it('does not store a program, a tracking link, or a reader deal', () => {
-    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma'])
+    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'gen-new', 'burncaps', 'joonoo-art', 'perfos'])
     for (const slug of SLUGS) {
       expect(APPROVED_ACTIVE_AFFILIATES).not.toContain(slug)
       expect(servesAffiliateLink(slug, null, seed(slug).affiliate.status)).toBe(false)
