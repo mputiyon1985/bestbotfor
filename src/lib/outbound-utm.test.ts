@@ -75,6 +75,26 @@ describe('outbound UTMs', () => {
     expect(withOutboundUtm(videco, 'tool')).toBe(videco)
     expect(withOutboundUtm('https://videco.io/?via=mark276', 'direct')).toBe(videco)
     expect(withOutboundUtm('https://videco.io/', 'direct')).toContain('utm_source=bestbotfor')
+    const authoric = 'https://authoric.ai/?ref=markputiyo50'
+    expect(withOutboundUtm(authoric, 'direct')).toBe(authoric)
+    expect(withOutboundUtm(authoric, 'tool')).toBe(authoric)
+    expect(withOutboundUtm('https://authoricai.com/', 'direct')).toContain('utm_source=bestbotfor')
+    const deed = 'https://deed.page/?ref=aff-mk6svt3s'
+    expect(withOutboundUtm(deed, 'direct')).toBe(deed)
+    expect(withOutboundUtm('https://deed.page/', 'direct')).toContain('utm_source=bestbotfor')
+    const nexscope = 'https://www.nexscope.ai/?fpr=mark-c56b83'
+    expect(withOutboundUtm(nexscope, 'direct')).toBe(nexscope)
+    expect(withOutboundUtm('https://www.nexscope.ai/', 'direct')).toContain('utm_source=bestbotfor')
+    const clipflux = 'https://clipflux.ai?via=mark'
+    expect(withOutboundUtm(clipflux, 'direct')).toBe(clipflux)
+    expect(withOutboundUtm(clipflux, 'tool')).toBe(clipflux)
+    expect(withOutboundUtm('https://clipflux.ai/?via=mark', 'direct')).toBe(clipflux)
+    expect(withOutboundUtm('https://clipflux.ai/', 'direct')).toContain('utm_source=bestbotfor')
+    expect(withOutboundUtm('https://clipflux.ai/', 'direct')).not.toContain('via=')
+    const aisma = 'https://www.aisma.ai/p?via=mark-a3a5bf'
+    expect(withOutboundUtm(aisma, 'direct')).toBe(aisma)
+    expect(withOutboundUtm(aisma, 'tool')).toBe(aisma)
+    expect(withOutboundUtm('https://aisma.ai/developers', 'direct')).toContain('utm_source=bestbotfor')
   })
 
   it('keeps the host', () => {

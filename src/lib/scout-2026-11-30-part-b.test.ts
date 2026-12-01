@@ -300,9 +300,19 @@ describe('bot scout 2026-11-30 part B', () => {
       expect(tool.needsVerification, slug).toBeFalsy()
       expect(tool.url.startsWith('https://'), slug).toBe(true)
       expect(tool.url, slug).not.toMatch(/\/go(\/|$)/)
+      const wired = {
+        clipflux: { affiliateUrl: 'https://clipflux.ai?via=mark', allowedHosts: ['clipflux.ai', 'clipflux.ai/?via=mark'] },
+        aisma: { affiliateUrl: 'https://www.aisma.ai/p?via=mark-a3a5bf', allowedHosts: ['aisma.ai', 'www.aisma.ai/p?via=mark-a3a5bf'] },
+      } as const
       expect(tool.url.includes('?'), slug).toBe(false)
-      expect(tool.allowedHosts, slug).toEqual([new URL(tool.url).hostname])
-      expect(tool.affiliate.affiliateUrl, slug).toBeUndefined()
+      if (slug in wired) {
+        const expected = wired[slug as keyof typeof wired]
+        expect(tool.allowedHosts, slug).toEqual(expected.allowedHosts)
+        expect(tool.affiliate.affiliateUrl, slug).toBe(expected.affiliateUrl)
+      } else {
+        expect(tool.allowedHosts, slug).toEqual([new URL(tool.url).hostname])
+        expect(tool.affiliate.affiliateUrl, slug).toBeUndefined()
+      }
       expect(unratedSlugs, slug).toContain(slug)
       const copy = tool.shortDesc + ' ' + tool.longDesc
       expect(copy, slug).not.toMatch(/the scout found|catalog URL|sourced from|query string|hand-off|handoff/i)
@@ -2928,23 +2938,63 @@ describe('bot scout 2026-11-30 part B', () => {
     }
   })
 
-  it('leaves every new tool on the empty affiliate and does not change the approved set', () => {
-    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub'])
-    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(14)
-    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'writesonic', 'lovable'])
+  it('leaves the unwired new tools on the empty affiliate and adds ClipFlux and Aisma to the approved set', () => {
+    const wired = ['clipflux', 'aisma'] as const
+    expect(APPROVED_ACTIVE_AFFILIATES).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma'])
+    expect(APPROVED_ACTIVE_AFFILIATES).toHaveLength(19)
+    expect(PREPARED_AFFILIATE_SLUGS).toEqual(['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'writesonic', 'lovable'])
     for (const slug of SLUGS) {
+      if ((wired as readonly string[]).includes(slug)) continue
       expect(APPROVED_ACTIVE_AFFILIATES, slug).not.toContain(slug)
       expect(PREPARED_AFFILIATE_SLUGS as readonly string[], slug).not.toContain(slug)
       expect(seed(slug).affiliate, slug).toEqual(NONE)
       expect(servesAffiliateLink(slug, null, seed(slug).affiliate.status), slug).toBe(false)
     }
+    expect(seed('clipflux').affiliate).toEqual({
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '20% for 12 months.',
+      affiliateUrl: 'https://clipflux.ai?via=mark',
+    })
+    expect(seed('clipflux').allowedHosts).toEqual(['clipflux.ai', 'clipflux.ai/?via=mark'])
+    expect(servesAffiliateLink('clipflux', 'https://clipflux.ai?via=mark', 'active')).toBe(true)
+    expect(servesAffiliateLink('clipflux', 'https://clipflux.ai?via=mark', 'inactive')).toBe(false)
+    expect(servesAffiliateLink('clipflux', 'https://clipflux.ai/', 'active')).toBe(false)
+    expect(seed('aisma').affiliate).toEqual({
+      hasProgram: true,
+      network: null,
+      sourceUrl: null,
+      status: 'active',
+      commissionNote: '25% for 12 months.',
+      affiliateUrl: 'https://www.aisma.ai/p?via=mark-a3a5bf',
+    })
+    expect(seed('aisma').allowedHosts).toEqual(['aisma.ai', 'www.aisma.ai/p?via=mark-a3a5bf'])
+    expect(servesAffiliateLink('aisma', 'https://www.aisma.ai/p?via=mark-a3a5bf', 'active')).toBe(true)
+    expect(servesAffiliateLink('aisma', 'https://www.aisma.ai/p?via=mark-a3a5bf', 'inactive')).toBe(false)
+    expect(servesAffiliateLink('aisma', 'https://aisma.ai/developers', 'active')).toBe(false)
     const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
     const scoutBlock = catalog.slice(catalog.indexOf('Bot scout 2026-11-30, part B'))
-    expect(scoutBlock).not.toContain('affiliateUrl')
-    expect(scoutBlock).not.toContain('camp_id')
-    expect(scoutBlock).not.toContain('rel="sponsored"')
-    expect(scoutBlock).not.toMatch(/status: 'active'/)
-    expect(scoutBlock).not.toMatch(/\?ref=|\?via=|utm_/)
+    const cuts = [
+      ["// affiliate: approved and seeded active. Tracking URL https://clipflux.ai?via=mark", "slug: 'clothesmorph'"],
+      ["// affiliate: approved and seeded active. Tracking URL https://www.aisma.ai/p?via=mark-a3a5bf", "slug: 'alineo'"],
+    ] as const
+    let withoutWired = scoutBlock
+    for (const [startMark, endSlug] of [...cuts].reverse()) {
+      const start = withoutWired.indexOf(startMark)
+      const end = withoutWired.indexOf(endSlug)
+      expect(start, startMark).toBeGreaterThan(-1)
+      expect(end, endSlug).toBeGreaterThan(start)
+      withoutWired = withoutWired.slice(0, start) + withoutWired.slice(end)
+    }
+    expect(withoutWired).not.toContain('affiliateUrl')
+    expect(withoutWired).not.toContain('camp_id')
+    expect(withoutWired).not.toContain('rel="sponsored"')
+    expect(withoutWired).not.toMatch(/status: 'active'/)
+    expect(withoutWired).not.toMatch(/\?ref=|\?via=|utm_/)
+    expect(scoutBlock).toContain('https://clipflux.ai?via=mark')
+    expect(scoutBlock).toContain('https://www.aisma.ai/p?via=mark-a3a5bf')
     expect(scoutBlock).not.toContain('BLACKFRIDAY')
     expect(scoutBlock).toContain('SCOUTED_2026_11_30')
   })
