@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buildContentSecurityPolicy, securityHeaders } from './csp'
+import { buildContentSecurityPolicy, CLIPFLUX_MEDIA_SRC, securityHeaders } from './csp'
+import { TOOL_EXAMPLES } from './tool-examples'
 
 describe('content security policy', () => {
   it('uses the nonce for scripts and leaves styles without one', () => {
@@ -40,7 +41,15 @@ describe('content security policy', () => {
     expect(directive('frame-src')).toContain('https://accounts.bestbotfor.com')
     expect(directive('frame-src')).toContain('https://www.youtube-nocookie.com')
     expect(directive('frame-src')).not.toContain('https://www.youtube.com')
-    expect(directive('media-src')).toEqual(["'self'", 'https://api.clipflux.ai'])
+    expect(directive('media-src')).toEqual(["'self'", CLIPFLUX_MEDIA_SRC])
+    expect(directive('media-src')).not.toContain('https://api.clipflux.ai')
+    expect(CLIPFLUX_MEDIA_SRC).toBe(
+      'https://api.clipflux.ai/storage/v1/object/public/public-media/examples/partner/',
+    )
+    expect(CLIPFLUX_MEDIA_SRC.endsWith('/')).toBe(true)
+    for (const example of TOOL_EXAMPLES.clipflux) {
+      if (example.kind === 'video') expect(example.src.startsWith(CLIPFLUX_MEDIA_SRC)).toBe(true)
+    }
     expect(directive('form-action')).toEqual(["'self'", 'https://accounts.bestbotfor.com'])
     expect(directive('script-src')).toContain('https://*.clerk.com')
     expect(directive('connect-src')).toContain('https://*.clerk.com')
