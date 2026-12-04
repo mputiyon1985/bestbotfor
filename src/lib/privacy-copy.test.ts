@@ -3,7 +3,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { CLICK_HASH_RETENTION_MS, RATE_LIMIT_RETENTION_MS } from './data-retention'
 import { OG_RATE_WINDOW_MS } from './og'
-import { abandonedCheckoutPrivacyParagraph, CLICK_LOG_PARAGRAPH, clickLogParagraph, FIRST_TOUCH_PRIVACY_PARAGRAPH, GPC_PRIVACY_PARAGRAPH, NEWSLETTER_SIGNUP_PARAGRAPH, rateLimitPrivacyParagraphs, rateLimitRetentionKept, RETENTION_JOB_PARAGRAPH, retentionCopyOn, retentionJobParagraph, SHARING_PARAGRAPH, TURSO_BACKUP_PARAGRAPH, windowPhrase } from './privacy-copy'
+import { abandonedCheckoutPrivacyParagraph, CLICK_LOG_PARAGRAPH, clickLogParagraph, EMBEDDED_MEDIA_PRIVACY_PARAGRAPH, FIRST_TOUCH_PRIVACY_PARAGRAPH, GPC_PRIVACY_PARAGRAPH, NEWSLETTER_SIGNUP_PARAGRAPH, rateLimitPrivacyParagraphs, rateLimitRetentionKept, RETENTION_JOB_PARAGRAPH, retentionCopyOn, retentionJobParagraph, SHARING_PARAGRAPH, TURSO_BACKUP_PARAGRAPH, windowPhrase } from './privacy-copy'
 import {
   CHECKOUT_RATE_WINDOW_MS,
   GO_RATE_WINDOW_MS,
@@ -135,7 +135,7 @@ describe('privacy policy facts', () => {
     expect(page).not.toContain('Lawyer note')
     expect(page).toContain('PRIVACY_UPDATED')
     const dates = readFileSync(path.join(process.cwd(), 'src/lib/ratings-policy-copy.ts'), 'utf8')
-    expect(dates).toContain("export const PRIVACY_UPDATED = 'October 19, 2026'")
+    expect(dates).toContain("export const PRIVACY_UPDATED = 'December 4, 2026'")
     expect(dates.match(/export const PRIVACY_UPDATED =/g)).toEqual(['export const PRIVACY_UPDATED ='])
     expect(PRIVACY_UPDATED_WITH_RATINGS.startsWith(`${PRIVACY_UPDATED}.`)).toBe(true)
     expect(PRIVACY_UPDATED_WITH_RATINGS).toContain('recorded on October 17, 2026')
@@ -193,12 +193,24 @@ describe('privacy policy facts', () => {
     expect(abandonedCheckoutPrivacyParagraph(true)).not.toContain('job is off')
     expect(abandonedCheckoutPrivacyParagraph(true)).toContain('about 90 days after the checkout expires')
     expect(RETENTION_ROWS.find((row) => row.data === 'Rate-limit rows')?.kept).toBe(rateLimitRetentionKept())
-    expect(PRIVACY_UPDATED).toBe('October 19, 2026')
+    expect(PRIVACY_UPDATED).toBe('December 4, 2026')
 
     const outside = ['src/app/privacy/page.tsx', 'src/lib/ratings-policy-copy.ts']
     for (const file of outside) {
       const source = readFileSync(path.join(process.cwd(), file), 'utf8')
       for (const phrase of offPhrases) expect(source, file).not.toContain(phrase)
     }
+  })
+
+  it('names YouTube privacy-enhanced embeds and ClipFlux media on the privacy page', () => {
+    expect(EMBEDDED_MEDIA_PRIVACY_PARAGRAPH).toContain('youtube-nocookie.com')
+    expect(EMBEDDED_MEDIA_PRIVACY_PARAGRAPH).toContain('privacy-enhanced mode')
+    expect(EMBEDDED_MEDIA_PRIVACY_PARAGRAPH).toContain('before you press play')
+    expect(EMBEDDED_MEDIA_PRIVACY_PARAGRAPH).toContain('api.clipflux.ai')
+    expect(EMBEDDED_MEDIA_PRIVACY_PARAGRAPH).toContain('ClipFlux')
+    expect(EMBEDDED_MEDIA_PRIVACY_PARAGRAPH).toContain('We do not send your email, your name, or the text you type to YouTube or ClipFlux.')
+    expect(EMBEDDED_MEDIA_PRIVACY_PARAGRAPH).not.toMatch(/Lawyer note|HMAC|Sec-GPC/)
+    const page = readFileSync(path.join(process.cwd(), 'src/app/privacy/page.tsx'), 'utf8')
+    expect(page).toContain('EMBEDDED_MEDIA_PRIVACY_PARAGRAPH')
   })
 })

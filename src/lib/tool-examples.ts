@@ -33,8 +33,16 @@ export const TOOL_EXAMPLES = {
   ],
 } as const satisfies Record<string, readonly ToolExample[]>
 
+export const TOOL_EXAMPLE_CREDITS: Record<string, string> = {
+  clipflux: 'Example clips provided by ClipFlux',
+}
+
 export function toolExamplesFor(slug: string): readonly ToolExample[] {
   return (TOOL_EXAMPLES as Record<string, readonly ToolExample[]>)[slug] ?? []
+}
+
+export function toolExampleCredit(slug: string): string | undefined {
+  return TOOL_EXAMPLE_CREDITS[slug]
 }
 
 export function youtubeEmbedUrl(videoId: string): string {

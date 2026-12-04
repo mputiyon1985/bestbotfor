@@ -168,3 +168,6 @@ export const SHARING_PARAGRAPH =
 
 export const TURSO_BACKUP_PARAGRAPH =
   "Deleted data may remain in our database provider's backups for up to 30 days before they expire."
+
+export const EMBEDDED_MEDIA_PRIVACY_PARAGRAPH =
+  "Some tool pages embed example videos. YouTube videos use YouTube's privacy-enhanced mode on youtube-nocookie.com. The embed loads when it is near the viewport, so your browser may contact YouTube before you press play. YouTube may set cookies once playback starts. ClipFlux example clips load from api.clipflux.ai. We do not send your email, your name, or the text you type to YouTube or ClipFlux."

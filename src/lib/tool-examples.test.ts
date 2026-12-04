@@ -1,8 +1,8 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { ToolExamples } from '@/components/tool-examples'
-import { toolExamplesFor, youtubeEmbedUrl } from './tool-examples'
+import { ToolExamples, YOUTUBE_EMBED_SANDBOX } from '@/components/tool-examples'
+import { toolExampleCredit, toolExamplesFor, youtubeEmbedUrl } from './tool-examples'
 
 describe('tool examples', () => {
   it('returns no examples for tools without a clip list', () => {
@@ -40,5 +40,11 @@ describe('tool examples', () => {
     expect(html).toContain('How to Make Faceless YouTube Videos on Autopilot with AI (Full Tutorial)')
     expect(html).toContain('Ancient humans keep time')
     expect(html).toContain('Kim Jong-il kidnapped a movie star')
+    expect(toolExampleCredit('clipflux')).toBe('Example clips provided by ClipFlux')
+    expect(html).toContain('Example clips provided by ClipFlux')
+    expect(YOUTUBE_EMBED_SANDBOX).toBe('allow-scripts allow-same-origin allow-presentation')
+    expect(YOUTUBE_EMBED_SANDBOX).not.toContain('allow-popups')
+    expect(html).toContain(`sandbox="${YOUTUBE_EMBED_SANDBOX}"`)
+    expect(html).toContain('www.youtube-nocookie.com/embed/sofR_VxD95s')
   })
 })

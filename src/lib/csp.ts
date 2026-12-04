@@ -3,6 +3,10 @@
  * style-src keeps 'unsafe-inline' and does NOT use a nonce: a style nonce
  * makes browsers ignore 'unsafe-inline', which Clerk needs for runtime CSS.
  */
+/** Path prefix used by ClipFlux partner example clips (media-src is path-limited). */
+export const CLIPFLUX_MEDIA_SRC =
+  'https://api.clipflux.ai/storage/v1/object/public/public-media/examples/partner/'
+
 export function buildContentSecurityPolicy(nonce: string, isDev: boolean): string {
   const scriptSrc = [
     "'self'",
@@ -30,7 +34,7 @@ export function buildContentSecurityPolicy(nonce: string, isDev: boolean): strin
     "font-src 'self'",
     "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://api.stripe.com https://checkout.stripe.com https://*.clerk.accounts.dev https://*.clerk.com https://clerk-telemetry.com https://*.clerk-telemetry.com https://*.protect.clerk.com:* https://clerk.bestbotfor.com https://vitals.vercel-insights.com",
     "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com https://billing.stripe.com https://challenges.cloudflare.com https://*.protect.clerk.com https://*.clerk.accounts.dev https://clerk.bestbotfor.com https://accounts.bestbotfor.com https://www.youtube-nocookie.com",
-    "media-src 'self' https://api.clipflux.ai",
+    `media-src 'self' ${CLIPFLUX_MEDIA_SRC}`,
     "worker-src 'self' blob:",
     "form-action 'self' https://accounts.bestbotfor.com",
     "base-uri 'self'",
