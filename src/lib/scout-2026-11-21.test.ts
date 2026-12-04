@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { toolSeeds } from '@/data/catalog'
+import { retiredFitSeeds, toolSeeds } from '@/data/catalog'
 import { unratedSlugs } from '@/data/scores-v23.seed'
 import { APPROVED_ACTIVE_AFFILIATES, PREPARED_AFFILIATE_SLUGS } from './affiliate-admin'
 import { priceLabel } from './format'
@@ -236,14 +236,12 @@ describe('bot scout 2026-11-21', () => {
       const tool = seed(slug)
       expect(tool.addedAt, slug).toBe(SCOUT)
       expect(tool.lastVerifiedAt, slug).toBe(SCOUT)
+      expect(tool.fits, slug).toEqual([])
       if (slug === 'burncaps') {
-        expect(tool.fits, slug).toEqual([
-          { task: 'video', score: 76, notes: 'Turns long videos into ranked, captioned 9:16 clips instantly.' },
-        ])
+        expect(retiredFitSeeds).toContainEqual(['burncaps', 'video'])
         expect(tool.affiliate.affiliateUrl, slug).toBe('https://burncaps.app/?ref=bestbotfor')
         expect(tool.allowedHosts, slug).toEqual(['burncaps.app', 'burncaps.app/?ref=bestbotfor'])
       } else {
-        expect(tool.fits, slug).toEqual([])
         expect(tool.affiliate.affiliateUrl, slug).toBeUndefined()
       }
       expect(tool.unlisted, slug).toBeFalsy()
@@ -916,7 +914,7 @@ describe('bot scout 2026-11-21', () => {
       const tool = seed(slug)
       const copy = tool.shortDesc + ' ' + tool.longDesc
       expect(copy, slug).not.toMatch(/exclusive|reader deal|member code|BestBotFor code/i)
-      if (slug !== 'burncaps') expect(tool.fits, slug).toEqual([])
+      expect(tool.fits, slug).toEqual([])
     }
     expect(seed('vi-engine').longDesc).toContain('No promo code is stored')
     expect(seed('kira-ai').longDesc).toContain('No promo code is stored')

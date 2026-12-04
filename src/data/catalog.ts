@@ -16773,9 +16773,7 @@ export const toolSeeds: ToolSeed[] = [
     skillLevel: 'beginner',
     platforms: ['Web'],
     lastVerifiedAt: SCOUTED_2026_11_21,
-    fits: [
-      { task: 'video', score: 76, notes: 'Turns long videos into ranked, captioned 9:16 clips instantly.' },
-    ],
+    fits: [],
     affiliate: {
       hasProgram: true,
       network: null,
@@ -37405,4 +37403,6 @@ export const comparePairSeeds: ReadonlyArray<readonly [string, string]> = [
 export const retiredFitSeeds: ReadonlyArray<readonly [tool: string, task: string]> = [
   // Forge, Oct 18, 2026: Resemble AI is now deepfake detection and watermarking, with no included TTS usage.
   ['resemble-ai', 'voice'],
+  // James, Dec 1, 2026: the #223 Make a video fit of 76 had no rubric, so the score and the pick are removed.
+  ['burncaps', 'video'],
 ]

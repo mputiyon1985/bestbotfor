@@ -10,6 +10,7 @@ import { ProsConsSection, ScoreSection } from '@/components/editorial'
 import { JsonLd } from '@/components/json-ld'
 import { AffiliateDisclosure, AffiliatePageNotice } from '@/components/affiliate-disclosure'
 import { ReaderDiscountNote } from '@/components/reader-discount'
+import { ToolExamples } from '@/components/tool-examples'
 import { OutboundLink } from '@/components/outbound-link'
 import { ToolLogo } from '@/components/tool-logo'
 import { comparePairSeeds } from '@/data/catalog'
@@ -99,6 +100,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       {tool.affiliate.commissionNote ? (
         <p className="text-sm text-muted">Program note, copied from the vendor’s page: {tool.affiliate.commissionNote}</p>
       ) : null}
+      <ToolExamples slug={tool.slug} />
       <ScoreSection editorial={tool.editorial} />
       <ProsConsSection pros={tool.pros} cons={tool.cons} />
       <section>
