@@ -38,6 +38,10 @@ const ANNUAL_PRICE: Record<(typeof ANNUAL_BILLED_SLUGS)[number], string> = {
   'hiresome': '$6.15/mo and up, billed annually',
   'pagecrit': 'Free tier, then $19/mo and up, billed annually',
   'magi-ai-video-generator': '$9.90/mo and up, billed annually',
+  'atelier': "Free tier, then $16.58/mo and up, billed annually",
+  'ilovegpt': "Free tier, then $9.99/mo and up, billed annually",
+  'movalune-ai': "$8.33/mo and up, billed annually",
+  'nuxa': "$4/mo and up, billed annually",
 }
 
 function metaLead(tool: { name: string; vendor: string; shortDesc: string }): string {
@@ -62,7 +66,7 @@ const seed = (slug: string) => {
 
 describe('annual-billed price labels', () => {
   it('marks every annual-list tool on the card label and the search snippet', () => {
-    expect([...ANNUAL_BILLED_SLUGS]).toEqual(['perplexity', 'lalal-ai', 'agentspot', 'viggle-jst-2', 'lottiefiles', 'youart', 'bytevoice', 'wron', 'mermaid-flow', 'arcade-ai-video', 'ody-ai-phone', 'baylo', 'klistra', 'busabase', 'spendifique', 'vidza-ai', 'cocomusic', 'tropic-arts', 'longtermemory', 'modeqa', 'webless-agents', 'foliogen', 'atlon', 'cotypist', 'woomool', 'writeninja', 'hala-ai', 'flow-ai-studio', 'quetzal', 'stairtop', "hiresome", "pagecrit", "magi-ai-video-generator"])
+    expect([...ANNUAL_BILLED_SLUGS]).toEqual(['perplexity', 'lalal-ai', 'agentspot', 'viggle-jst-2', 'lottiefiles', 'youart', 'bytevoice', 'wron', 'mermaid-flow', 'arcade-ai-video', 'ody-ai-phone', 'baylo', 'klistra', 'busabase', 'spendifique', 'vidza-ai', 'cocomusic', 'tropic-arts', 'longtermemory', 'modeqa', 'webless-agents', 'foliogen', 'atlon', 'cotypist', 'woomool', 'writeninja', 'hala-ai', 'flow-ai-studio', 'quetzal', 'stairtop', "hiresome", "pagecrit", "magi-ai-video-generator", "atelier", "ilovegpt", "movalune-ai", "nuxa"])
     for (const slug of ANNUAL_BILLED_SLUGS) {
       const tool = seed(slug)
       expect(priceLabel(tool), slug).toBe(ANNUAL_PRICE[slug])
