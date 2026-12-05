@@ -4,7 +4,7 @@
  * it as "$X/mo and up, billed annually" for every slug in this list, on every
  * surface, so the amount does not read as a yearly total.
  */
-export const ANNUAL_BILLED_SLUGS = ['perplexity', 'lalal-ai', 'agentspot', 'viggle-jst-2', 'lottiefiles', 'youart', 'bytevoice', 'wron', 'mermaid-flow', 'arcade-ai-video', 'ody-ai-phone', 'baylo', 'klistra', 'busabase', 'spendifique', 'vidza-ai', 'cocomusic', 'tropic-arts', 'longtermemory', 'modeqa', 'webless-agents', 'foliogen', 'atlon', 'cotypist', 'woomool', 'writeninja', 'hala-ai', 'flow-ai-studio', 'quetzal', 'stairtop', 'hiresome', 'pagecrit', 'magi-ai-video-generator', 'atelier', 'ilovegpt', 'movalune-ai', 'nuxa'] as const
+export const ANNUAL_BILLED_SLUGS = ['perplexity', 'lalal-ai', 'agentspot', 'viggle-jst-2', 'lottiefiles', 'youart', 'bytevoice', 'wron', 'mermaid-flow', 'arcade-ai-video', 'ody-ai-phone', 'baylo', 'klistra', 'busabase', 'spendifique', 'vidza-ai', 'cocomusic', 'tropic-arts', 'longtermemory', 'modeqa', 'webless-agents', 'foliogen', 'atlon', 'cotypist', 'woomool', 'writeninja', 'hala-ai', 'flow-ai-studio', 'quetzal', 'stairtop', 'hiresome', 'pagecrit', 'magi-ai-video-generator', 'atelier', 'ilovegpt', 'movalune-ai', 'nuxa', 'nicescribe', 'marquee', 'statementsight', 'gluestack', 'peacify'] as const
 
 const ANNUAL_BILLED = new Set<string>(ANNUAL_BILLED_SLUGS)
 

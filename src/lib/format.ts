@@ -584,7 +584,7 @@ const PRICE_LABEL_OVERRIDES: Readonly<Record<string, string>> = {
   'builderpro-ai': "₹15,000 once",
   'brokerai': "Pricing not published",
   // Bot scout 2026-12-05, rating band 3.8+. Only labels that are not the default.
-  'ai-object-remover': "Free tier, then $7.9 once",
+  'ai-object-remover': "Free tier, then $7.90 once",
   'distill-by-neuralyn': "$249 a year",
   'free-ai-image-editor': "Free tier, then Credits from $9.90",
   'generaition-headshots': "Credits from $14.99",
@@ -618,6 +618,31 @@ const PRICE_LABEL_OVERRIDES: Readonly<Record<string, string>> = {
   'subora': "Free tier, then $39 a year",
   'tailwing': "Free tier, then $19.99 once",
   'webcraft-ai-builzi': "Free tier, then \u20b9199 once",
+  // Bot scout 2026-12-05, rating band 3.6–3.7. Only labels that are not the default.
+  'autx': "Free tier, then $49 once",
+  'cactorial': "Free tier, then $99 a year",
+  'custom-walking-tours': "$6.95 for a 24-hour pass",
+  'design-desk': "$49.99 once",
+  'k3-1-studio': "$9.90 once",
+  'link2slides': "Free tier, then $6 once",
+  'minu': "Top-ups from $5",
+  'patentdrawingsai': "Free tier, then $29 once",
+  'stlify-ai': "Credits from $1.99",
+  'bot-avatar-studio': "Free tier, then Credits from $2.99",
+  'byblos': "Free tier, then \u20ac249 a month",
+  'cantarte': "Free tier, then $9.99 once",
+  'careerpine': "Free tier, then $19.99 once",
+  'class-vibe': "Free tier, then Credits from $4.99",
+  'grammar-check-keyboard-mochi': "Free tier, then $4.99 a week",
+  'growupai': "$1.99 once",
+  'hyvo': "Free tier, then $290 a year",
+  'jobspeeder': "Free tier, then \u20ac27 a month",
+  'meexa': "Free tier, then \u20ac5.99 a month",
+  'notchy': "\u20b9249 a month",
+  'punctual': "Free tier, then \u20ac14.99 a month",
+  'stunlist': "Free tier, then $9 once",
+  'subflowr': "Free tier, then \u20b9291 a month",
+  'vobot-v05e-ai-voice-recorder-card-nomily': "Free tier, then $109.99 once",
 
 }
 
@@ -667,6 +692,16 @@ export function formatUsDate(isoDate: string): string {
   }).format(new Date(Date.UTC(year, month - 1, day)))
 }
 
+
+/** Pad a one-decimal USD amount ($7.9) to two decimals ($7.90). Leaves $7.99 and $0.015 unchanged. */
+export function padUsdCents(label: string): string {
+  return label.replace(/\$(\d{1,3}(?:,\d{3})*)\.(\d)(?!\d)/g, (_, whole: string, frac: string) => `$${whole}.${frac}0`)
+}
+
+function finalizePriceLabel(slug: string | undefined, label: string): string {
+  return padUsdCents(withAnnualBilling(slug, label))
+}
+
 type Priced = {
   slug?: string
   pricingModel: string
@@ -679,9 +714,9 @@ export function priceLabel(tool: Priced): string {
   if (tool.slug === 'modelpeers') return 'Pricing not published'
   if (tool.slug) {
     const override = PRICE_LABEL_OVERRIDES[tool.slug]
-    if (override) return withAnnualBilling(tool.slug, override)
+    if (override) return finalizePriceLabel(tool.slug, override)
   }
-  if (tool.pricingModel === 'free') return withAnnualBilling(tool.slug, 'Free')
+  if (tool.pricingModel === 'free') return finalizePriceLabel(tool.slug, 'Free')
   if (tool.priceFromUsd != null) {
     const wholeDollars = Number.isInteger(tool.priceFromUsd)
     const money = new Intl.NumberFormat('en-US', {
@@ -693,10 +728,10 @@ export function priceLabel(tool: Priced): string {
     // "/mo" is only for the annual list. A bare "$1,650 and up, billed annually" reads as a yearly total.
     const amount = isAnnualBilledSlug(tool.slug) ? `${money}/mo` : money
     const label = tool.hasFreeTier ? `Free tier, then ${amount} and up` : `${amount} and up`
-    return withAnnualBilling(tool.slug, label)
+    return finalizePriceLabel(tool.slug, label)
   }
-  if (tool.hasFreeTier) return withAnnualBilling(tool.slug, 'Free tier, paid plans available')
-  return withAnnualBilling(tool.slug, 'Paid')
+  if (tool.hasFreeTier) return finalizePriceLabel(tool.slug, 'Free tier, paid plans available')
+  return finalizePriceLabel(tool.slug, 'Paid')
 }
 
 export function formatStripeAmount(unitAmount: number, currency: string, interval: string | null): string {
