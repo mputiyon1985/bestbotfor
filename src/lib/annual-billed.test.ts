@@ -42,6 +42,11 @@ const ANNUAL_PRICE: Record<(typeof ANNUAL_BILLED_SLUGS)[number], string> = {
   'ilovegpt': "Free tier, then $9.99/mo and up, billed annually",
   'movalune-ai': "$8.33/mo and up, billed annually",
   'nuxa': "$4/mo and up, billed annually",
+  'nicescribe': "Free tier, then $10/mo and up, billed annually",
+  'marquee': "Free tier, then $15.99/mo and up, billed annually",
+  'statementsight': "$13.49/mo and up, billed annually",
+  'gluestack': "Free tier, then $6/mo and up, billed annually",
+  'peacify': "Free tier, then $8/mo and up, billed annually",
 }
 
 function metaLead(tool: { name: string; vendor: string; shortDesc: string }): string {
@@ -66,7 +71,7 @@ const seed = (slug: string) => {
 
 describe('annual-billed price labels', () => {
   it('marks every annual-list tool on the card label and the search snippet', () => {
-    expect([...ANNUAL_BILLED_SLUGS]).toEqual(['perplexity', 'lalal-ai', 'agentspot', 'viggle-jst-2', 'lottiefiles', 'youart', 'bytevoice', 'wron', 'mermaid-flow', 'arcade-ai-video', 'ody-ai-phone', 'baylo', 'klistra', 'busabase', 'spendifique', 'vidza-ai', 'cocomusic', 'tropic-arts', 'longtermemory', 'modeqa', 'webless-agents', 'foliogen', 'atlon', 'cotypist', 'woomool', 'writeninja', 'hala-ai', 'flow-ai-studio', 'quetzal', 'stairtop', "hiresome", "pagecrit", "magi-ai-video-generator", "atelier", "ilovegpt", "movalune-ai", "nuxa"])
+    expect([...ANNUAL_BILLED_SLUGS]).toEqual(['perplexity', 'lalal-ai', 'agentspot', 'viggle-jst-2', 'lottiefiles', 'youart', 'bytevoice', 'wron', 'mermaid-flow', 'arcade-ai-video', 'ody-ai-phone', 'baylo', 'klistra', 'busabase', 'spendifique', 'vidza-ai', 'cocomusic', 'tropic-arts', 'longtermemory', 'modeqa', 'webless-agents', 'foliogen', 'atlon', 'cotypist', 'woomool', 'writeninja', 'hala-ai', 'flow-ai-studio', 'quetzal', 'stairtop', "hiresome", "pagecrit", "magi-ai-video-generator", "atelier", "ilovegpt", "movalune-ai", "nuxa", "nicescribe", "marquee", "statementsight", "gluestack", "peacify"])
     for (const slug of ANNUAL_BILLED_SLUGS) {
       const tool = seed(slug)
       expect(priceLabel(tool), slug).toBe(ANNUAL_PRICE[slug])

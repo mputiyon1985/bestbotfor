@@ -149,10 +149,10 @@ describe('bot scout 2026-12-05 rating band 3.8+', () => {
     expect(new Set(SLUGS).size).toBe(120)
     expect(toolSeeds.filter((tool) => SLUGS.includes(tool.slug as (typeof SLUGS)[number]))).toHaveLength(120)
     expect(new Set(toolSeeds.map((tool) => tool.slug)).size).toBe(toolSeeds.length)
-    expect(toolSeeds).toHaveLength(1853)
-    expect(toolSeeds.filter((tool) => !tool.unlisted)).toHaveLength(1849)
+    expect(toolSeeds).toHaveLength(1936)
+    expect(toolSeeds.filter((tool) => !tool.unlisted)).toHaveLength(1932)
     expect(toolSeeds.filter((tool) => tool.unlisted)).toHaveLength(4)
-    expect(unratedSlugs).toHaveLength(1741)
+    expect(unratedSlugs).toHaveLength(1824)
     for (const slug of SLUGS) {
       const tool = seed(slug)
       expect(tool.addedAt, slug).toBe(SCOUT)
@@ -172,7 +172,7 @@ describe('bot scout 2026-12-05 rating band 3.8+', () => {
     expect(seed('actual-ai').name).toBe('Actual AI')
     expect(seed('weft').name).toBe('Weft')
     expect(seed('langtown').category).toBe('Game development')
-    for (const slug of ['atelier', 'ilovegpt', 'movalune-ai', 'nuxa'] as const) {
+    for (const slug of ['atelier', 'ilovegpt', 'movalune-ai', 'nuxa', 'nicescribe'] as const) {
       expect(seed(slug).longDesc, slug).toMatch(/billed annually/i)
     }
   })
@@ -319,7 +319,7 @@ describe('bot scout 2026-12-05 rating band 3.8+', () => {
     "pricingModel": "freemium",
     "priceFromUsd": null,
     "hasFreeTier": true,
-    "label": "Free tier, then $7.9 once"
+    "label": "Free tier, then $7.90 once"
   },
   'askdoozy': {
     "pricingModel": "paid",
@@ -457,7 +457,7 @@ describe('bot scout 2026-12-05 rating band 3.8+', () => {
     "pricingModel": "freemium",
     "priceFromUsd": 10,
     "hasFreeTier": true,
-    "label": "Free tier, then $10 and up"
+    "label": "Free tier, then $10/mo and up, billed annually"
   },
   'omnistax': {
     "pricingModel": "free",
