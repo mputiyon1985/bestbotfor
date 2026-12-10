@@ -18,6 +18,7 @@ import {
 } from './affiliate-admin'
 import { affiliateSubIdParam, withAffiliateSubId } from './affiliate-subid'
 import { AFFILIATE_BUTTON_NOTE, AFFILIATE_PAGE_NOTICE, DISCLOSURE_UPDATED } from './affiliate-copy'
+import { readCatalogSource } from '@/test/catalog-source'
 
 const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8')
 
@@ -108,7 +109,7 @@ describe('approved affiliate programs', () => {
     expect(read('src/data/deals.seed.ts')).not.toContain("toolSlug: 'aisma'")
     expect(toolSeeds.find((tool) => tool.slug === 'lovable')?.allowedHosts).toEqual(['lovable.dev'])
     expect(toolSeeds.find((tool) => tool.slug === 'writesonic')?.allowedHosts).toEqual(['writesonic.com'])
-    const catalog = read('src/data/catalog.ts')
+    const catalog = readCatalogSource()
     for (const url of Object.values(LIVE_AFFILIATE_URLS)) expect(catalog).toContain(url)
     expect(catalog).not.toContain('*.sjv.io')
     expect(catalog).not.toContain('*.partnerstack.com')

@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { retiredFitSeeds, toolSeeds } from '@/data/catalog'
 import { unratedSlugs } from '@/data/scores-v23.seed'
 import { APPROVED_ACTIVE_AFFILIATES, PREPARED_AFFILIATE_SLUGS } from './affiliate-admin'
 import { priceLabel } from './format'
 import { resolveGoRedirect, resolveHeadGoRedirect, servesAffiliateLink } from './go-redirect'
+import { readCatalogSource } from '@/test/catalog-source'
 
 const SCOUT = '2026-11-21'
 const SLUGS = [
@@ -945,7 +945,7 @@ describe('bot scout 2026-11-21', () => {
     expect(servesAffiliateLink('burncaps', 'https://burncaps.app/?ref=bestbotfor', 'active')).toBe(true)
     expect(servesAffiliateLink('burncaps', 'https://burncaps.app/?ref=bestbotfor', 'inactive')).toBe(false)
     expect(servesAffiliateLink('burncaps', 'https://burncaps.app/', 'active')).toBe(false)
-    const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
+    const catalog = readCatalogSource()
     const scoutBlock = catalog.slice(catalog.indexOf('Bot scout 2026-11-21'))
     const laterWiredCuts = [
       ["// affiliate: approved and seeded active. Tracking URL https://burncaps.app/?ref=bestbotfor", "slug: 'what-brandon-thinks'"],

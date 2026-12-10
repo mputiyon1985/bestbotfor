@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { toolSeeds } from '@/data/catalog'
 import { unratedSlugs } from '@/data/scores-v23.seed'
 import { APPROVED_ACTIVE_AFFILIATES, PREPARED_AFFILIATE_SLUGS } from './affiliate-admin'
 import { priceLabel } from './format'
 import { resolveGoRedirect, resolveHeadGoRedirect, servesAffiliateLink } from './go-redirect'
+import { readCatalogSource } from '@/test/catalog-source'
 
 const SCOUT = '2026-12-05'
 const SLUGS = [
@@ -1188,7 +1188,7 @@ describe('bot scout 2026-12-05 rating band 3.8+', () => {
       expect(seed(slug).affiliate, slug).toEqual(NONE)
       expect(servesAffiliateLink(slug, null, seed(slug).affiliate.status), slug).toBe(false)
     }
-    const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
+    const catalog = readCatalogSource()
     const scoutBlock = catalog.slice(catalog.indexOf('Bot scout 2026-12-05'))
     expect(scoutBlock).not.toContain('affiliateUrl')
     expect(scoutBlock).not.toContain('camp_id')

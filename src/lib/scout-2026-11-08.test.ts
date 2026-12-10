@@ -1,9 +1,9 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { toolSeeds } from '@/data/catalog'
 import { APPROVED_ACTIVE_AFFILIATES } from './affiliate-admin'
 import { priceLabel } from './format'
 import { resolveGoRedirect, resolveHeadGoRedirect, servesAffiliateLink } from './go-redirect'
+import { readCatalogSource } from '@/test/catalog-source'
 
 const SCOUT = '2026-11-08'
 const SLUGS = ['livereview', 'quest-advisor', 'vondet', 'keycontain', 'codend', 'seam-notch', 'churnproof', 'spot-deemwar'] as const
@@ -84,7 +84,7 @@ describe('bot scout 2026-11-08', () => {
   })
 
   it('does not store public vendor offers as reader deals', () => {
-    const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
+    const catalog = readCatalogSource()
     expect(catalog).not.toMatch(/BestBotFor code|member code/i)
     for (const slug of SLUGS) {
       const tool = seed(slug)
@@ -115,7 +115,7 @@ describe('bot scout 2026-11-08', () => {
       expect(servesAffiliateLink(slug, 'https://example.com/?ref=bestbotfor', 'inactive'), slug).toBe(false)
     }
     expect(seed('codend').affiliate.sourceUrl).toBeNull()
-    const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
+    const catalog = readCatalogSource()
     const codend = catalog.slice(catalog.indexOf("slug: 'codend'"), catalog.indexOf("slug: 'seam-notch'"))
     expect(codend).not.toMatch(/affiliateUrl|hasProgram:\s*true|\/affiliates/)
     for (const slug of ['elevenlabs', 'synthesia', 'descript', 'murf', 'papermark', 'docsalot', 'sendr', 'julius-ai', 'context-dev', 'videco', 'getimg', 'rankfender', 'polylane', 'snapdub', 'authoric-ai', 'deed-page', 'nexscope', 'clipflux', 'aisma', 'gen-new', 'burncaps', 'joonoo-art', 'perfos'] as const) {

@@ -1,9 +1,9 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { toolSeeds } from '@/data/catalog'
 import { APPROVED_ACTIVE_AFFILIATES } from './affiliate-admin'
 import { priceLabel } from './format'
 import { resolveGoRedirect, resolveHeadGoRedirect, servesAffiliateLink } from './go-redirect'
+import { readCatalogSource } from '@/test/catalog-source'
 
 const FRESH = '2026-11-09'
 const SLUGS = ['qoder', 'boltai', 'thunderphone', 'cosyra', 'host0', 'ponder'] as const
@@ -55,7 +55,7 @@ describe('catalog freshness 2026-11-09', () => {
       fits: [],
       affiliate: NONE,
     })
-    const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
+    const catalog = readCatalogSource()
     expect(catalog.match(/slug: 'codend'/g)).toEqual(["slug: 'codend'"])
     expect(seed('runinfra')).toMatchObject({ pricingModel: 'paid', hasFreeTier: false, priceFromUsd: 10, lastVerifiedAt: '2026-10-22' })
     expect(seed('tulu')).toMatchObject({ pricingModel: 'paid', hasFreeTier: false, priceFromUsd: null, lastVerifiedAt: '2026-10-30' })

@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -10,6 +9,7 @@ import { APPROVED_ACTIVE_AFFILIATES, PREPARED_AFFILIATE_SLUGS } from './affiliat
 import { AFFILIATE_BUTTON_NOTE } from './affiliate-copy'
 import { priceLabel } from './format'
 import { resolveGoRedirect, resolveHeadGoRedirect, servesAffiliateLink } from './go-redirect'
+import { readCatalogSource } from '@/test/catalog-source'
 
 const SCOUT = '2026-11-12'
 const SLUGS = [
@@ -224,7 +224,7 @@ describe('bot scout 2026-11-12', () => {
       expect(seed(slug).affiliate.status).toBe('active')
       expect(seed(slug).affiliate.affiliateUrl).toMatch(/^https:\/\//)
     }
-    const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
+    const catalog = readCatalogSource()
     const scoutBlock = catalog.slice(catalog.indexOf('Bot scout 2026-11-12'), catalog.indexOf('Bot scout 2026-11-13'))
     expect(scoutBlock.match(/affiliateUrl/g)).toEqual(['affiliateUrl'])
     expect(scoutBlock.match(/status: 'active'/g)).toEqual(["status: 'active'"])

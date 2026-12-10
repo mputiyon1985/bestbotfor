@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -9,6 +8,7 @@ import { APPROVED_ACTIVE_AFFILIATES } from './affiliate-admin'
 import { AFFILIATE_BUTTON_NOTE } from './affiliate-copy'
 import { priceLabel } from './format'
 import { resolveGoRedirect, resolveHeadGoRedirect, servesAffiliateLink } from './go-redirect'
+import { readCatalogSource } from '@/test/catalog-source'
 
 const SCOUT = '2026-11-04'
 const SLUGS = [
@@ -85,7 +85,7 @@ describe('bot scout 2026-11-04', () => {
   })
 
   it('does not store public promos as reader deals', () => {
-    const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
+    const catalog = readCatalogSource()
     expect(catalog).not.toContain('FIRDAYOFF30')
     for (const slug of ['videco', 'context-dev'] as const) {
       const tool = seed(slug)

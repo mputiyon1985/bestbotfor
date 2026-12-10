@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { toolSeeds } from '@/data/catalog'
+import { readCatalogSource } from '@/test/catalog-source'
 
 const seed = (slug: string) => {
   const tool = toolSeeds.find((item) => item.slug === slug)
@@ -69,7 +70,7 @@ describe('catalog freshness 2026-10-26', () => {
     const continuum = seed('aws-continuum')
     expect(continuum).toMatchObject({ pricingModel: 'paid', hasFreeTier: false, priceFromUsd: null })
     expect(continuum.pricingModel).not.toBe('')
-    const source = readFileSync(join(process.cwd(), 'src/data/catalog.ts'), 'utf8')
+    const source = readCatalogSource()
     expect(source).toContain('https://aws.amazon.com/continuum/pricing/')
     expect(source).not.toContain('PLACEHOLDER: pricing unknown')
   })

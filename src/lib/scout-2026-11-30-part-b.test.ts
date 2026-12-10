@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { toolSeeds } from '@/data/catalog'
 import { unratedSlugs } from '@/data/scores-v23.seed'
 import { APPROVED_ACTIVE_AFFILIATES, PREPARED_AFFILIATE_SLUGS } from './affiliate-admin'
 import { priceLabel } from './format'
 import { resolveGoRedirect, resolveHeadGoRedirect, servesAffiliateLink } from './go-redirect'
+import { readCatalogSource } from '@/test/catalog-source'
 
 const SCOUT = '2026-11-30'
 const SLUGS = [
@@ -2987,7 +2987,7 @@ describe('bot scout 2026-11-30 part B', () => {
     expect(servesAffiliateLink('perfos', 'https://perfos.pl/en/start?src=bestbotfor', 'active')).toBe(true)
     expect(servesAffiliateLink('perfos', 'https://perfos.pl/en/start?src=bestbotfor', 'inactive')).toBe(false)
     expect(servesAffiliateLink('perfos', 'https://perfos.pl/', 'active')).toBe(false)
-    const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
+    const catalog = readCatalogSource()
     const scoutBlock = catalog.slice(catalog.indexOf('Bot scout 2026-11-30, part B'))
     const cuts = [
       ["// affiliate: approved and seeded active. Tracking URL https://clipflux.ai/r/mark", "slug: 'clothesmorph'"],

@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { toolSeeds } from '@/data/catalog'
 import { unratedSlugs } from '@/data/scores-v23.seed'
 import { APPROVED_ACTIVE_AFFILIATES, PREPARED_AFFILIATE_SLUGS } from './affiliate-admin'
 import { priceLabel } from './format'
 import { resolveGoRedirect, resolveHeadGoRedirect, servesAffiliateLink } from './go-redirect'
+import { readCatalogSource } from '@/test/catalog-source'
 
 const SCOUT = '2026-11-30'
 const VSCODE = 'ai-code-review-gpt-claude-gemini-deepseek-ollama'
@@ -1213,7 +1213,7 @@ describe('bot scout 2026-11-30', () => {
     expect(servesAffiliateLink('joonoo-art', 'https://joonoo.art/v/AA044157', 'active')).toBe(true)
     expect(servesAffiliateLink('joonoo-art', 'https://joonoo.art/v/AA044157', 'inactive')).toBe(false)
     expect(servesAffiliateLink('joonoo-art', 'https://joonoo.art/create-comic', 'active')).toBe(false)
-    const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
+    const catalog = readCatalogSource()
     const scoutBlock = catalog.slice(catalog.indexOf('Bot scout 2026-11-30'))
     const cuts = [
       ["// affiliate: approved and seeded active. Tracking URL https://authoric.ai/?ref=markputiyo50", "slug: 'beepop'"],

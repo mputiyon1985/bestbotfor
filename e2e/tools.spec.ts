@@ -9,6 +9,7 @@ import { toolsForTask } from '../src/lib/recommend'
 import { isQuizMatchable, rankTools } from '../src/lib/scoring'
 import { categorySlug, toolCategories } from '../src/lib/tool-index'
 import { listedCatalogFromSeeds } from '../src/test/catalog-from-seeds'
+import { catalogSourceFiles } from '../src/test/catalog-source'
 
 const catalog = listedCatalogFromSeeds()
 
@@ -49,7 +50,7 @@ function rankedCardPath(slug: string): string | null {
 }
 
 function listedToolCountFromCatalogFiles(): number {
-  const files = ['src/data/catalog.ts', 'src/data/music-seo.ts']
+  const files = [...catalogSourceFiles(), 'src/data/music-seo.ts']
   let slugs = 0
   let unlisted = 0
   for (const file of files) {

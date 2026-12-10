@@ -1,9 +1,9 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { toolSeeds } from '@/data/catalog'
 import { APPROVED_ACTIVE_AFFILIATES } from './affiliate-admin'
 import { priceLabel } from './format'
 import { resolveGoRedirect, resolveHeadGoRedirect, servesAffiliateLink } from './go-redirect'
+import { readCatalogSource } from '@/test/catalog-source'
 
 const SCOUT = '2026-11-06'
 const SLUGS = ['glasshand', 'rerun', 'maritime', 'living-brain', 'shareofask', 'kosa8', 'rainbrand', 'transcript-dock'] as const
@@ -76,7 +76,7 @@ describe('bot scout 2026-11-06', () => {
   })
 
   it('does not store public vendor offers as reader deals', () => {
-    const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
+    const catalog = readCatalogSource()
     expect(catalog).not.toMatch(/BestBotFor code|member code/i)
     for (const slug of SLUGS) {
       const tool = seed(slug)

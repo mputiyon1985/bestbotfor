@@ -1,9 +1,9 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { toolSeeds } from '@/data/catalog'
 import { APPROVED_ACTIVE_AFFILIATES, PREPARED_AFFILIATE_SLUGS } from './affiliate-admin'
 import { priceLabel } from './format'
 import { resolveGoRedirect, resolveHeadGoRedirect, servesAffiliateLink } from './go-redirect'
+import { readCatalogSource } from '@/test/catalog-source'
 
 const SCOUT = '2026-11-10'
 const SLUGS = ['dageno-ai', 'databox', 'cardboard-ai', 'arcjet', 'mcp1', 'thrum', 'voyager-fm'] as const
@@ -135,7 +135,7 @@ describe('bot scout 2026-11-10', () => {
       expect(seed(slug).affiliate.status).toBe('active')
       expect(seed(slug).affiliate.affiliateUrl).toMatch(/^https:\/\//)
     }
-    const catalog = readFileSync(new URL('../data/catalog.ts', import.meta.url), 'utf8')
+    const catalog = readCatalogSource()
     const scoutBlock = catalog.slice(catalog.indexOf('Bot scout 2026-11-10'), catalog.indexOf('Bot scout 2026-11-11'))
     expect(scoutBlock).not.toContain('affiliateUrl')
     expect(scoutBlock).not.toContain('partnerstack.com')
