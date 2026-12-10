@@ -2,6 +2,7 @@
   "name": "bestbotfor",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
   "description": "The right AI in 30 seconds.",
   "engines": {
     "node": ">=22"
