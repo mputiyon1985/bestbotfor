@@ -67,7 +67,7 @@ Merging re-seeds the production catalog. A scout PR merges only when CI is green
 - [ ] Affiliate, revenue-share, discount-code, and launch-offer check done for every row
 - [ ] Duplicates, off-brand, broken, and retired rows skipped and listed
 - [ ] Categories, prices, URLs, logos, and `/go` set as above
-- [ ] New tools on the `none` affiliate, no reader deals stored
+- [ ] New tools on the `none` affiliate; only live discount codes added to `READER_DISCOUNTS`
 - [ ] Batch test, updated totals, and CHANGELOG entry
 - [ ] lint, typecheck, tests, gitleaks, and build pass
 - [ ] PR opened with the Money found table; not merged
