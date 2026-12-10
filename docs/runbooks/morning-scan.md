@@ -19,12 +19,13 @@ For every row, check the vendor's site (footer, pricing page, "Affiliates", "Par
 - **Discount codes and reader offers:** code, discount, who qualifies (new customers, first payment), expiry, and whether the code is public or issued to BestBotFor.
 - **Launch offers:** early-bird pricing, lifetime deals, free credits, with the end date.
 
-Put the findings in the PR under a **Money found** section with one table: tool, program type, network, terms, link to the vendor's program page, and suggested next step. The CHANGELOG entry names the vendors that publish a partner program.
+Affiliate, referral, and revenue-share programs are reported only. Put the findings in the PR under a **Money found** section with one table: tool, program type, network, terms, link to the vendor's program page, and suggested next step. The CHANGELOG entry names the vendors that publish a partner program.
 
 What the scan does with them in the catalog PR:
 
 - Every new tool keeps the empty `none` affiliate. No tracking link is stored until the owner joins the program and the program issues a BestBotFor link. To wire one afterwards, follow `docs/runbooks/affiliate-programs.md` in its own PR (examples: #222, #223).
-- Public vendor offers and promo codes are not stored as reader deals. A code goes in `src/lib/reader-discount.ts` or the `deals` table only when the vendor issues it for BestBotFor readers and the owner approves it (example: PerfOS `BESTBOTFOR10`).
+- **Discount codes are added when they are live for us.** A code can go on the tool page in the same scout PR if it works today for a BestBotFor reader: the code is published by the vendor or issued to BestBotFor, it is open to new customers (not limited to the vendor's own list, a single platform's users, or a past date), and it applies on the vendor's pricing or checkout page on the day of the scan. Add it to `READER_DISCOUNTS` in `src/lib/reader-discount.ts` with the slug, the code, and one sentence of terms (example: PerfOS `BESTBOTFOR10`). Put the expiry date, if any, in that sentence and in the PR. List every code you checked in the Money found table, with "added" or the reason it was not.
+- Launch offers with no code (early-bird prices, lifetime deals, free credits) are reported only. They are not stored as deals.
 - Never put referral, invite, or partner parameters from the launch post into the catalog URL.
 
 ## 3. Clean the rows
@@ -49,7 +50,7 @@ Each batch gets a `SCOUTED_YYYY_MM_DD` constant and its tools in `src/data/catal
 
 ## 5. Tests and docs
 
-1. Add `src/lib/scout-YYYY-MM-DD.test.ts` (or `-band-X.test.ts` / `-part-b.test.ts`) covering: count and unique slugs, categories, prices and annual-billed slugs, no reader deals, the `none` affiliate, and `/go` URLs.
+1. Add `src/lib/scout-YYYY-MM-DD.test.ts` (or `-band-X.test.ts` / `-part-b.test.ts`) covering: count and unique slugs, categories, prices and annual-billed slugs, the exact discount codes added (and no others), the `none` affiliate, and `/go` URLs.
 2. Update the totals that earlier tests assert: listed, unlisted, and total tools, unrated count, quiz new-unrated count, and the listed-unrated e2e count.
 3. Add one CHANGELOG entry at the top in the same shape as earlier scout batches.
 4. Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run check:gitleaks`, and `npm run build` with `TURSO_DATABASE_URL=file:./data/ci.db`. Put the results in the PR.
