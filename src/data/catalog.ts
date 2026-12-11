@@ -32,6 +32,7 @@ const SCOUTED_2026_11_30 = '2026-11-30'
 const SCOUTED_2026_12_01 = '2026-12-01'
 const SCOUTED_2026_12_05 = '2026-12-05'
 const SCOUTED_2026_12_10 = '2026-12-10'
+const SCOUTED_2026_12_11 = '2026-12-11'
 const FRESHNESS_2026_11_16 = '2026-11-16'
 const BACKLOG_BATCH_02 = '2026-10-25'
 const BACKLOG_BATCH_03 = '2026-10-25'
@@ -40726,6 +40727,243 @@ export const toolSeeds: ToolSeed[] = [
     affiliate: none,
   }),
 
+  // Bot scout 2026-12-11 (Product Hunt launches Dec 10, There’s An AI For That releases Dec 10). Unrated: no editorial score, pros or cons until Forge rubric review.
+  // Scout ratings stay in the comments and are not shown. Ratings above 3.9 are capped at 3.9. Unknowns stay unknown.
+  // Every tool in this batch uses the empty affiliate. Vendors that publish a partner program and are not wired: Ink (Egoist). No tracking link is stored.
+  // No BestBotFor sponsorship is recorded.
+  // Public vendor offers are not stored as deals. Promo codes are not stored. No /go tracking link is stored.
+  // Every tool in this batch uses a missing logo row.
+  // scout 2026-12-11 | category: Productivity | scout rating 3.8 (not shown) | launch: 2026-12-10 | pricing: 14-day free trial, then Bond $49/mo (20,000 credits; usage auto-upgrades to $99 or $199 unless turned off). Enterprise custom. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'bond',
+    addedAt: SCOUTED_2026_12_11,
+    name: 'Bond',
+    vendor: 'Bond',
+    url: 'https://www.bondapp.io',
+    allowedHosts: ['www.bondapp.io'],
+    category: 'Productivity',
+    shortDesc: 'An AI chief of staff that reads your email, Slack and calendar and keeps a to-do list of what you would otherwise forget.',
+    longDesc:
+      'Bond is an AI assistant for managers and executives. It connects to email, Slack, Microsoft Teams and the calendar, learns how the company works, and keeps a self-managing to-do list. It can prepare you for meetings, draft follow-ups, send email and delegate tasks, and it has an MCP server. It runs in the browser and as a Mac app for Apple silicon. A 14-day free trial is the vendor\'s public offer. It is not a free plan. The Bond plan is $49 a month for 20,000 credits, and heavier use moves it to $99 or $199 unless auto-upgrade is turned off. The stored from-price is $49 a month.',
+    pricingModel: 'paid',
+    priceFromUsd: 49,
+    hasFreeTier: false,
+    skillLevel: 'beginner',
+    platforms: ['Web', 'macOS'],
+    lastVerifiedAt: SCOUTED_2026_12_11,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-11 | category: Development | scout rating 3.7 (not shown) | launch: 2026-12-10 | pricing: Starter free (2 dev environments). Pro $49 per team member/mo plus $99 per AWS/GCP environment/mo and $2.50 per resource. Enterprise custom. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'encore',
+    addedAt: SCOUTED_2026_12_11,
+    name: 'Encore',
+    vendor: 'Encore',
+    url: 'https://encore.dev',
+    allowedHosts: ['encore.dev'],
+    category: 'Development',
+    shortDesc: 'Lets AI coding agents declare databases, queues and other infrastructure in code and deploy it to your own AWS or GCP account.',
+    longDesc:
+      'Encore lets AI coding agents declare databases, queues and other infrastructure in code with its open-source Cloud SDK, test changes locally against real infrastructure, and deploy to your own AWS or GCP account with networking and least-privilege permissions set up, without Terraform. The SDK supports TypeScript, Python, Rust and Go. Starter is the free tier, with two development environments. Pro is $49 per team member a month, plus $99 a month for each AWS or GCP environment and $2.50 for each resource. The stored from-price is Pro at $49 a month per member. Environment and resource fees, and the cloud bill, are not the stored from-price.',
+    pricingModel: 'freemium',
+    priceFromUsd: 49,
+    hasFreeTier: true,
+    skillLevel: 'pro',
+    platforms: ['Web', 'Terminal'],
+    lastVerifiedAt: SCOUTED_2026_12_11,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-11 | category: Writing | scout rating 3.7 (not shown) | launch: 2026-12-10 | pricing: No free plan (3 free tries; 7-day trial with card). Ink $15.83/mo billed yearly ($190/yr, 50,000 words). Ink Pro $32.50/mo billed yearly ($390/yr, 200,000 words, Academic mode). Enterprise custom. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'ink',
+    addedAt: SCOUTED_2026_12_11,
+    name: 'Ink',
+    vendor: 'Egoist',
+    url: 'https://ink.ego.ist',
+    allowedHosts: ['ink.ego.ist'],
+    category: 'Writing',
+    shortDesc: 'Rewrites emails, posts and reports to cut filler and stock phrases, then checks that names, numbers, dates and links survived.',
+    longDesc:
+      'Ink rewrites emails, posts and reports so they read more naturally, cutting filler and stock phrases with its own rewriting model. It then checks the rewrite against the original for missing names, numbers, dates, quotes, citations and links. It runs on the web, on iOS and as a plugin for ChatGPT and Claude, with an API and an MCP server. A few free tries and a 7-day trial that needs a card are the vendor\'s public offer. They are not a free plan. Ink is $15.83 a month billed yearly for 50,000 words a month, and Ink Pro is $32.50 a month billed yearly for 200,000 words and Academic mode. The stored from-price is Ink at $15.83 a month, billed annually.',
+    pricingModel: 'paid',
+    priceFromUsd: 15.83,
+    hasFreeTier: false,
+    skillLevel: 'beginner',
+    platforms: ['Web', 'iOS'],
+    lastVerifiedAt: SCOUTED_2026_12_11,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-11 | category: Meetings | scout rating 3.7 (not shown) | launch: 2026-12-10 | pricing: Free 150 min (+50 after tutorial). Basic $8.8/mo billed annually, Pro $18.3/mo billed annually, Voice Pro $37.5/mo billed annually (Cyber Week sale shows $6.2/$12.8/$26.2). Monthly-billed prices not published. Teams on request. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'smooth-ai',
+    addedAt: SCOUTED_2026_12_11,
+    name: 'Smooth AI',
+    vendor: 'Smooth AI',
+    url: 'https://www.trysmooth.ai',
+    allowedHosts: ['www.trysmooth.ai'],
+    category: 'Meetings',
+    shortDesc: 'Real-time AI help in meetings for non-native English speakers, with live suggestions, transcripts and summaries.',
+    longDesc:
+      'Smooth AI gives real-time help in meetings for non-native English speakers and global teams. It listens to your computer audio instead of joining the call as a bot, so it works with Zoom, Google Meet, Teams and Discord, and it adds transcripts and after-meeting summaries. A Voice Pro plan adds live AI voice interpretation. A free plan with 150 minutes is the free tier. Paid plans are listed only as yearly rates, and a seasonal sale is the vendor\'s public offer. No monthly-billed from-price is stored.',
+    pricingModel: 'freemium',
+    priceFromUsd: null,
+    hasFreeTier: true,
+    skillLevel: 'beginner',
+    platforms: ['Web', 'iOS', 'Android'],
+    lastVerifiedAt: SCOUTED_2026_12_11,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-11 | category: Coding assistant | scout rating 3.8 (not shown) | launch: 2026-12-10 | pricing: Open-source MIT harness free with your own OpenAI/Anthropic/Gemini keys; daily free credits. M Plan Go $22/mo, Explore $55/mo, Build $132/mo, Scale $200. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'minimax-code',
+    addedAt: SCOUTED_2026_12_11,
+    name: 'MiniMax Code',
+    vendor: 'MiniMax',
+    url: 'https://code.minimax.io',
+    allowedHosts: ['code.minimax.io'],
+    category: 'Coding assistant',
+    shortDesc: 'A token-efficient coding harness and desktop agent that writes code, builds slides, analyzes data and automates tasks.',
+    longDesc:
+      'MiniMax Code is a coding harness and desktop agent from MiniMax, built for token efficiency. The open-source terminal harness (CLI, SDKs and ACP) is MIT licensed, and the desktop, web and mobile workspace connects to local files, tools and the browser to write code, build presentations, analyze data and automate tasks. The open-source harness with your own model keys is the free tier. Paid MiniMax M Plan tiers start at Go, $22 a month. The stored from-price is Go at $22 a month.',
+    pricingModel: 'freemium',
+    priceFromUsd: 22,
+    hasFreeTier: true,
+    skillLevel: 'intermediate',
+    platforms: ['Web', 'macOS', 'Windows', 'iOS', 'Android', 'Terminal'],
+    lastVerifiedAt: SCOUTED_2026_12_11,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-11 | category: Development | scout rating 3.6 (not shown) | launch: 2026-12-10 | pricing: Free plan up to 5 committers. Team per committer (page shows both $0 and $18; unclear). Dynamic CI enforced mode free 14 days, then 30% of CI spend saved. Enterprise custom. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'trunk-dynamic-ci',
+    addedAt: SCOUTED_2026_12_11,
+    name: 'Trunk Dynamic CI',
+    vendor: 'Trunk',
+    url: 'https://trunk.io',
+    allowedHosts: ['trunk.io'],
+    category: 'Development',
+    shortDesc: 'Decides on each push which CI jobs must run now and which can wait for the merge queue, to cut CI time and cost.',
+    longDesc:
+      'Trunk Dynamic CI uses agentic job selection to decide on each push which CI jobs need to run and which can wait until merge, based on what changed, what already ran on the pull request and each job\'s history. It works with GitHub Actions and Buildkite, and the merge queue still runs every job before code reaches main. A free plan for up to five committers is the free tier. Team pricing is per committer, and enforced skipping is billed as a share of the CI spend it saves. No from-price is stored because the published team price is unclear.',
+    pricingModel: 'freemium',
+    priceFromUsd: null,
+    hasFreeTier: true,
+    skillLevel: 'pro',
+    platforms: ['Web'],
+    lastVerifiedAt: SCOUTED_2026_12_11,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-11 | category: Development | scout rating 3.6 (not shown) | launch: 2026-12-04 (Product Hunt, promoted on the Dec 10 leaderboard) | pricing: Free up to 3 members. Team 5 $60/mo, Team 10 $90/mo, Unlimited $150/mo (flat, not per seat). Yearly -10%. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'meridian',
+    addedAt: SCOUTED_2026_12_11,
+    name: 'Meridian',
+    vendor: 'Meridian',
+    url: 'https://meridianide.com',
+    allowedHosts: ['meridianide.com'],
+    category: 'Development',
+    shortDesc: 'A shared planning doc for work with AI coding agents, where teammates and agents comment line by line and docs flag themselves when code changes.',
+    longDesc:
+      'Meridian moves an AI agent\'s plan out of the chat into a shared document. Teammates and agents comment on specific lines, the agent revises the plan, and after shipping the doc stays as a reference that flags itself as stale when the code or sources it cites change. It works with Claude, ChatGPT, Codex, Copilot and Gemini, and with VS Code, Cursor and Windsurf. A free plan for up to three members is the free tier. Team 5 is $60 a month for up to five members, Team 10 is $90 and Unlimited is $150. The stored from-price is Team 5 at $60 a month.',
+    pricingModel: 'freemium',
+    priceFromUsd: 60,
+    hasFreeTier: true,
+    skillLevel: 'intermediate',
+    platforms: ['Web', 'VS Code'],
+    lastVerifiedAt: SCOUTED_2026_12_11,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-11 | category: Automation | scout rating 3.5 (not shown) | launch: 2026-12-10 (There's An AI For That) | pricing: Demo only; no published plans (TAAFT lists from $1,000). | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'arkweaver',
+    addedAt: SCOUTED_2026_12_11,
+    name: 'Arkweaver',
+    vendor: 'Arkweaver',
+    url: 'https://arkweaver.com',
+    allowedHosts: ['arkweaver.com'],
+    category: 'Automation',
+    shortDesc: 'AI product marketing agents that turn each release into sales enablement and customer announcements.',
+    longDesc:
+      'Arkweaver runs AI agents for product go-to-market. For each release it prepares product marketing, briefs sales teams and tells customers what shipped, drawing on tools such as Gong, Linear, Jira, Intercom and meeting note takers, and it offers an MCP server. Pricing is not published on the vendor\'s site, which offers a demo. No from-price is stored.',
+    pricingModel: 'paid',
+    priceFromUsd: null,
+    hasFreeTier: false,
+    skillLevel: 'intermediate',
+    platforms: ['Web'],
+    lastVerifiedAt: SCOUTED_2026_12_11,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-11 | category: AI video | scout rating 3.6 (not shown) | launch: 2026-12-10 (There's An AI For That) | pricing: Free $0 (uses your ChatGPT or Claude plan). Pro $20/mo, Max $100/mo, Max+ $200/mo. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'adal',
+    addedAt: SCOUTED_2026_12_11,
+    name: 'AdaL',
+    vendor: 'AdaL',
+    url: 'https://adalagent.ai',
+    allowedHosts: ['adalagent.ai'],
+    category: 'AI video',
+    shortDesc: 'An AI video agent and editor that plans, creates and edits launch films, demos, ads and clips from a description.',
+    longDesc:
+      'AdaL is an AI video agent and editor for macOS. You describe a video and it plans, creates and edits launch films, product demos, UGC-style ads and clips, and it can work in your own Chrome browser. A free plan that uses your existing ChatGPT or Claude subscription for code-to-video and editing is the free tier. Pro is $20 a month and adds AI video, voice-overs, music and images, Max is $100 and Max+ is $200. The stored from-price is Pro at $20 a month.',
+    pricingModel: 'freemium',
+    priceFromUsd: 20,
+    hasFreeTier: true,
+    skillLevel: 'beginner',
+    platforms: ['macOS'],
+    lastVerifiedAt: SCOUTED_2026_12_11,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-11 | category: Productivity | scout rating 3.5 (not shown) | launch: 2026-12-10 (There's An AI For That) | pricing: Free, no accounts or caps. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'offlaneai',
+    addedAt: SCOUTED_2026_12_11,
+    name: 'OfflaneAI',
+    vendor: 'OfflaneAI',
+    url: 'https://offlaneai.com',
+    allowedHosts: ['offlaneai.com'],
+    category: 'Productivity',
+    shortDesc: 'Fifty free browser tools for images, audio, video, documents and QR codes, with AI models that run on your device.',
+    longDesc:
+      'OfflaneAI is a set of 50 free tools that run in a browser tab for images, audio, video, documents and QR codes. Eighteen of them use AI models that run on your own device, so files are not uploaded. There are no accounts, credits, watermarks or daily caps. It works best in recent Chrome or Edge, and Firefox, Safari and mobile browsers also work.',
+    pricingModel: 'free',
+    priceFromUsd: null,
+    hasFreeTier: true,
+    skillLevel: 'beginner',
+    platforms: ['Web'],
+    lastVerifiedAt: SCOUTED_2026_12_11,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-11 | category: AI video | scout rating 3.4 (not shown) | launch: 2026-12-10 (There's An AI For That) | pricing: Starter $24/mo ($290/yr), Growth $32, Influencer $57, Ultra $82, Agency $166; monthly vs yearly view unclear (yearly saves 17%). No free plan. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'faceless-reels-ai',
+    addedAt: SCOUTED_2026_12_11,
+    name: 'Faceless Reels AI',
+    vendor: 'Faceless Reels',
+    url: 'https://faceless-reels.ai',
+    allowedHosts: ['faceless-reels.ai'],
+    category: 'AI video',
+    shortDesc: 'Creates short faceless videos with voiceover, captions and music from a topic and posts them to Reels, TikTok and Shorts on a schedule.',
+    longDesc:
+      'Faceless Reels AI creates short videos with voiceover, captions and music from a topic and a style you choose, and can post them on a schedule to Instagram Reels, TikTok and YouTube Shorts, with an optional review step. Paid plans run from Starter to Agency, with a yearly discount. No free plan was found. No from-price is stored because the published rates do not say clearly whether they are monthly-billed.',
+    pricingModel: 'paid',
+    priceFromUsd: null,
+    hasFreeTier: false,
+    skillLevel: 'beginner',
+    platforms: ['Web'],
+    lastVerifiedAt: SCOUTED_2026_12_11,
+    fits: [],
+    affiliate: none,
+  }),
 ]
 
 /** Hand-checked comparisons. Other pairs still resolve if both tools exist. */
