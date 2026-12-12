@@ -6858,7 +6858,7 @@ export const toolSeeds: ToolSeed[] = [
     },
   }),
   // scout 2026-11-07 | category: Productivity | scout rating 3.9 (not shown) | launch: 2026-11-07 (There's An AI For That, Just Released) | pricing: Free $0 (agent tasks on your own AI plan, text replies, on-device speech recognition); Plus $15/mo (full voice conversations, more accurate speech recognition, GPT-6.1 Sol chat); yearly saves 20%; new accounts get 7 days of Plus, no card.
-  // note: priceFromUsd is Plus $15/mo. The $0 plan is a free tier. The 7-day Plus trial is not a free plan. The yearly discount is not the stored from-price. Affiliate unknown, not seeded. Sponsorship unknown.
+  // note: 2026-12-12 price check: Plus is now $25/mo or $240/yr and the free plan is BYOK (own AI account or key). priceFromUsd is Plus $25/mo. The $0 plan is a free tier. The 7-day Plus trial is not a free plan. The yearly discount is not the stored from-price. Affiliate unknown, not seeded. Sponsorship unknown.
   tool({
     slug: 'nico',
     addedAt: SCOUTED_2026_11_07,
@@ -6868,9 +6868,9 @@ export const toolSeeds: ToolSeed[] = [
     allowedHosts: ['nico.app'],
     category: 'Productivity',
     shortDesc: 'A Mac voice agent that reads your screen and handles files, mail and web tasks on the AI plan you already have.',
-    longDesc: 'Nico is a voice-to-action agent for Mac. Hold the right Command key, speak, and it reads your screen, handles files and mail, works in its own browser or Chrome, and watches pages for changes. It runs on your existing ChatGPT, Claude or other AI plan and asks before anything irreversible. The free plan is $0 and includes agent tasks on your own AI plan, text replies and on-device speech recognition. Plus is $15 a month and adds full voice conversations, more accurate speech recognition and a GPT-6.1 Sol chat. Yearly billing saves 20%. New accounts get 7 days of Plus with no card. The trial is not a free plan. It needs an Apple silicon Mac with macOS 15.4 or later.',
+    longDesc: 'Nico is an AI desktop buddy for Mac. Hold a key and ask about what is on your screen, circle things for her to point at, or drop a file on her, and she reads your screen, handles files and mail, works in the browser and keeps notes on people and plans you mention. The BYOK plan has no Nico subscription: it runs on your own ChatGPT or other AI account or an API key, with text replies and on-device speech recognition. Plus is $25 a month or $240 a year and adds Nico\'s own AI, voice replies and more accurate speech recognition. New accounts get 7 days of Plus with no card. The trial is not a free plan. It needs an Apple silicon Mac with macOS 15.4 or later.',
     pricingModel: 'freemium',
-    priceFromUsd: 15,
+    priceFromUsd: 25,
     hasFreeTier: true,
     skillLevel: 'beginner',
     platforms: ['macOS'],
@@ -40972,7 +40972,7 @@ export const toolSeeds: ToolSeed[] = [
   // No BestBotFor sponsorship is recorded.
   // Public vendor offers are not stored as deals. Promo codes are not stored. No /go tracking link is stored.
   // Every tool in this batch uses a missing logo row.
-  // scout 2026-12-12 | category: Coding assistant | scout rating 3.8 (not shown) | launch: 2026-12-11 (Product Hunt; Proton post Dec 10) | pricing: Open source (GPL-3.0), listed on Lumo Free with your own API key. Lumo API credits come with Ultra ($50/mo credits), Visionary and Lumo Professional. Also runs with OpenAI-compatible endpoints or local models via Ollama/LM Studio. | affiliate not seeded. Sponsorship unknown.
+  // scout 2026-12-12 | category: Coding assistant | scout rating 3.8 (not shown) | launch: 2026-12-11 (Product Hunt; Proton post Dec 10) | pricing: Open source (GPL-3.0), free software that needs an API key. proton.me/lumo/code says it is included in all paid Lumo plans; the Lumo pricing page FAQ says all plans incl. Free but its table says not on Free. Lumo API credits only with Ultra ($39.99/mo billed yearly, $50/mo credits), Visionary and business plans. Own OpenAI-compatible key or local models also work. Stored as free (the software). | affiliate not seeded. Sponsorship unknown.
   tool({
     slug: 'lumo-code',
     addedAt: SCOUTED_2026_12_12,
@@ -40983,7 +40983,7 @@ export const toolSeeds: ToolSeed[] = [
     category: 'Coding assistant',
     shortDesc: 'Proton\'s open-source coding agent for the terminal that reads, edits and tests your project and can run on local models.',
     longDesc:
-      'Lumo Code is an open-source coding agent from Proton that works in your terminal. It reads your project, edits files, runs commands and tests, and shows changes for review, asking before anything risky. You can sign in with a Proton account and use Lumo API credits, bring a key from any OpenAI-compatible provider, or run local models through Ollama or LM Studio. It is GPL-3.0 licensed and installs on macOS, Linux and Windows. The tool itself is free, and model usage depends on the key you use.',
+      'Lumo Code is an open-source coding agent from Proton that works in your terminal. It reads your project, edits files, runs commands and tests, and shows changes for review, asking before anything risky. It is GPL-3.0 licensed, installs on macOS, Linux and Windows, and needs an API key: a Lumo key, a key from any OpenAI-compatible provider, or local models through Ollama or LM Studio. The software is free. Proton\'s own API credits come with Lumo Ultra, which includes $50 of credits a month, and with Proton Visionary and business plans.',
     pricingModel: 'free',
     priceFromUsd: null,
     hasFreeTier: true,
@@ -41035,7 +41035,7 @@ export const toolSeeds: ToolSeed[] = [
     fits: [],
     affiliate: none,
   }),
-  // scout 2026-12-12 | category: Backend | scout rating 3.7 (not shown) | launch: 2026-12-11 (Product Hunt) | pricing: Free Developer plan (10 GB storage, 2 compute units, 1M tokens); on-demand usage billing or reserved capacity; 14-day trial. No monthly USD price published. | affiliate not seeded. Sponsorship unknown.
+  // scout 2026-12-12 | category: Backend | scout rating 3.7 (not shown) | launch: 2026-12-11 (Product Hunt) | pricing: Free plan (10 GB storage, 2 compute units, 1M tokens); On-Demand from $49/mo plus usage, 14-day trial; Reserved custom. (Rechecked on altertable.ai/pricing 2026-12-12.) | affiliate not seeded. Sponsorship unknown.
   tool({
     slug: 'altertable',
     addedAt: SCOUTED_2026_12_12,
@@ -41046,9 +41046,9 @@ export const toolSeeds: ToolSeed[] = [
     category: 'Backend',
     shortDesc: 'A DuckDB-based data platform where your team, apps and AI agents can query company data, events and logs in one place.',
     longDesc:
-      'Altertable is an agentic data platform built on DuckDB. It ingests records and files through SQL, APIs or existing pipelines, collects product events and OpenTelemetry logs, traces and metrics, and can query PostgreSQL, Snowflake, BigQuery or S3 in place without moving data. Teams, apps and AI agents query it through SDKs and an MCP server that works with Slack, ChatGPT and Claude. A free Developer plan includes storage, compute and AI tokens, and paid use is billed on demand or as reserved capacity.',
+      'Altertable is an agentic data platform built on DuckDB. It ingests records and files through SQL, APIs or existing pipelines, collects product events and OpenTelemetry logs, traces and metrics, and can query PostgreSQL, Snowflake, BigQuery or S3 in place without moving data. Teams, apps and AI agents query it through SDKs and an MCP server that works with Slack, ChatGPT and Claude. A free plan includes 10 GB of compressed storage, 2 compute units and 1M AI tokens. The On-Demand plan starts at $49 a month plus usage, with a 14-day trial, and Reserved capacity is custom-priced.',
     pricingModel: 'freemium',
-    priceFromUsd: null,
+    priceFromUsd: 49,
     hasFreeTier: true,
     skillLevel: 'pro',
     platforms: ['Web', 'API'],
@@ -41140,7 +41140,7 @@ export const toolSeeds: ToolSeed[] = [
     fits: [],
     affiliate: none,
   }),
-  // scout 2026-12-12 | category: Automation | scout rating 3.6 (not shown) | launch: 2026-12-10 (There's An AI For That) | pricing: Pay as you go: LinkedIn actions and emails billed per action, auto top-ups; new accounts get free credits (not a free plan); optional monthly plan adds bonus credits. | affiliate not seeded. Sponsorship unknown.
+  // scout 2026-12-12 | category: Automation | scout rating 3.6 (not shown) | launch: 2026-12-10 (There's An AI For That) | pricing: Pay as you go $0.19 per LinkedIn action, $0.04 per email, no monthly fee, $50 auto top-up; optional Growth $89/mo (7.5% bonus credits) and Success $329/mo (12.5%); $30 free credits for new accounts (not a free plan). (Rechecked on leadalf.com/pricing 2026-12-12.) | affiliate not seeded. Sponsorship unknown.
   tool({
     slug: 'leadalf',
     addedAt: SCOUTED_2026_12_12,
@@ -41151,7 +41151,7 @@ export const toolSeeds: ToolSeed[] = [
     category: 'Automation',
     shortDesc: 'An AI outreach agent that finds B2B buyers showing buying signals and writes LinkedIn and email messages to them.',
     longDesc:
-      'Leadalf is an AI sales agent for B2B companies. It learns what you sell from your website, builds an ideal customer profile and looks each day for people showing buying signals on LinkedIn, Reddit, the Meta Ads Library and job posts. It finds verified contacts, drafts personal LinkedIn and email messages, handles replies and books meetings. Billing is pay as you go per action with no subscription. New accounts get starter credits, which are not a free plan.',
+      'Leadalf is an AI sales agent for B2B companies. It learns what you sell from your website, builds an ideal customer profile and looks each day for people showing buying signals on LinkedIn, Reddit, the Meta Ads Library and job posts. It finds verified contacts, drafts personal LinkedIn and email messages, handles replies and books meetings. Billing is pay as you go per LinkedIn action or email with no monthly fee, and optional Growth and Success monthly plans add bonus credits on top-ups. New accounts get starter credits, which are not a free plan. No from-price is stored because the entry option has no monthly fee.',
     pricingModel: 'paid',
     priceFromUsd: null,
     hasFreeTier: false,
@@ -41266,7 +41266,7 @@ export const toolSeeds: ToolSeed[] = [
     fits: [],
     affiliate: none,
   }),
-  // scout 2026-12-12 | category: Images | scout rating 3.4 (not shown) | launch: 2026-12-10 (There's An AI For That) | pricing: Pay as you go from a small top-up, no subscription; images billed per output, video per second; unused top-ups refundable. | affiliate not seeded. Sponsorship unknown.
+  // scout 2026-12-12 | category: Images | scout rating 3.4 (not shown) | launch: 2026-12-10 (There's An AI For That) | pricing: Pay as you go from a $10 prepaid package, no subscription, no free credits; e.g. gpt-image-2.6 $0.0085/image, wan-3.0 video $0.030+/s. (Rechecked on eggapi.ai/pricing 2026-12-12.) | affiliate not seeded. Sponsorship unknown.
   tool({
     slug: 'eggapi',
     addedAt: SCOUTED_2026_12_12,

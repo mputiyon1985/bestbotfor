@@ -107,7 +107,7 @@ describe('bot scout 2026-12-12', () => {
   'lumo-code': { pricingModel: 'free', priceFromUsd: null, hasFreeTier: true, label: 'Free' },
   'selecttranslate': { pricingModel: 'freemium', priceFromUsd: null, hasFreeTier: true, label: 'Free tier, paid plans available' },
   'clarify': { pricingModel: 'freemium', priceFromUsd: 40, hasFreeTier: true, label: 'Free tier, then $40/mo and up, billed annually' },
-  'altertable': { pricingModel: 'freemium', priceFromUsd: null, hasFreeTier: true, label: 'Free tier, paid plans available' },
+  'altertable': { pricingModel: 'freemium', priceFromUsd: 49, hasFreeTier: true, label: 'Free tier, then $49 and up' },
   'koyal-tts': { pricingModel: 'paid', priceFromUsd: null, hasFreeTier: false, label: 'Paid' },
   'vibe-kids': { pricingModel: 'paid', priceFromUsd: 25, hasFreeTier: false, label: '$25 and up' },
   'aipost-social': { pricingModel: 'paid', priceFromUsd: 19, hasFreeTier: false, label: '$19 and up' },
@@ -153,7 +153,7 @@ describe('bot scout 2026-12-12', () => {
       expect(tool.platforms, slug).toEqual(platforms[slug])
       expect(ANNUAL_BILLED_SLUGS.includes(slug as never), slug).toBe(slug === 'clarify')
     }
-    for (const slug of ['selecttranslate', 'altertable', 'koyal-tts', 'studypdf', 'leadalf', 'anjin-media', 'eggapi', 'linexa'] as const) {
+    for (const slug of ['selecttranslate', 'koyal-tts', 'studypdf', 'leadalf', 'anjin-media', 'eggapi', 'linexa'] as const) {
       expect(seed(slug).longDesc + seed(slug).shortDesc, slug).not.toMatch(/\$\d/)
       expect(seed(slug).priceFromUsd, slug).toBeNull()
     }
