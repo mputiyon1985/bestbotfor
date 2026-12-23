@@ -604,7 +604,24 @@ describe('unrated tools and the quiz', () => {
         'dashpad',
         'vibepilot',
         'cotton',
-        'dubsync'
+        'dubsync',
+        'recupra',
+        'tinct-ai',
+        'proskill',
+        'call-md',
+        'prohostings',
+        'flowhow',
+        'rumio-assets',
+        'clipping-ai',
+        'luna-by-gambix',
+        'toeflscorer',
+        'chatlongs',
+        'aimoviefinder',
+        'pictokit',
+        'iconking-ai',
+        'ai-clip-generator',
+        'labtool-ai',
+        'clipbun'
       ].sort(),
     )
     for (const slug of ['perplexity', 'soundraw', 'canva', 'surfer']) expect(ratingRequiredSlugs.has(slug), slug).toBe(false)
@@ -629,7 +646,7 @@ describe('unrated tools and the quiz', () => {
 
   it('never returns a new unrated tool for any task, budget or skill', () => {
     const newUnrated = new Set(catalog.tools.filter((tool) => tool.editorial === null && ratingRequiredSlugs.has(tool.slug)).map((tool) => tool.slug))
-    expect(newUnrated.size).toBe(1966) // 18 unrated scout tools minus unlisted Mercury 3, plus 14 unrated expansion tools minus Aider (rated in ratings backlog batch 01) and D-ID and Kling (rated in batch 03), plus 6 addendum tools minus Consensus (batch 02) and QuillBot (batch 03), plus 14 scout 2026-10-24 tools, plus 22 scout 2026-10-25 tools minus Kimi (Consensus and Kimi rated in ratings backlog batch 02), plus 20 scout 2026-10-26 tools minus unlisted Dessa, plus 7 freshness 2026-10-26 tools, plus 13 scout 2026-10-30 tools, plus 15 scout 2026-11-03 tools, plus 8 scout 2026-11-04 tools, plus 5 scout 2026-11-05 tools, plus 8 scout 2026-11-06 tools, plus 8 scout 2026-11-07 tools, plus 8 scout 2026-11-08 tools, plus 6 freshness 2026-11-09 tools, plus 1 scout 2026-11-09 tool, plus 7 scout 2026-11-10 tools, plus 10 scout 2026-11-11 tools, plus 14 scout 2026-11-12 tools, plus 15 scout 2026-11-13 tools, plus 16 scout 2026-11-14 tools, plus 23 scout 2026-11-15 tools, plus 42 scout 2026-11-16 tools, plus 5 freshness 2026-11-16 tools, plus 125 scout 2026-11-17 tools, plus 122 scout 2026-11-18 tools, plus 200 scout 2026-11-21 tools, plus 198 scout 2026-11-22 tools, plus 259 scout 2026-11-30 tools, plus 258 scout 2026-11-30 part B tools, plus 103 scout 2026-12-01 tools, plus 120 scout 2026-12-05 tools (rating band 3.8+), plus 39 scout 2026-12-10 tools, plus 11 scout 2026-12-11 tools, plus 17 scout 2026-12-12 tools, plus 18 scout 2026-12-13 tools, plus 14 scout 2026-12-14 tools, plus 19 scout 2026-12-15 tools, plus 18 scout 2026-12-16 tools, plus 33 scout 2026-12-17 tools, plus 47 scout 2026-12-18 tools, plus 18 scout 2026-12-19 tools, plus 18 scout 2026-12-20 tools, plus 13 scout 2026-12-21 tools, plus 19 scout 2026-12-22 tools
+    expect(newUnrated.size).toBe(1983) // 18 unrated scout tools minus unlisted Mercury 3, plus 14 unrated expansion tools minus Aider (rated in ratings backlog batch 01) and D-ID and Kling (rated in batch 03), plus 6 addendum tools minus Consensus (batch 02) and QuillBot (batch 03), plus 14 scout 2026-10-24 tools, plus 22 scout 2026-10-25 tools minus Kimi (Consensus and Kimi rated in ratings backlog batch 02), plus 20 scout 2026-10-26 tools minus unlisted Dessa, plus 7 freshness 2026-10-26 tools, plus 13 scout 2026-10-30 tools, plus 15 scout 2026-11-03 tools, plus 8 scout 2026-11-04 tools, plus 5 scout 2026-11-05 tools, plus 8 scout 2026-11-06 tools, plus 8 scout 2026-11-07 tools, plus 8 scout 2026-11-08 tools, plus 6 freshness 2026-11-09 tools, plus 1 scout 2026-11-09 tool, plus 7 scout 2026-11-10 tools, plus 10 scout 2026-11-11 tools, plus 14 scout 2026-11-12 tools, plus 15 scout 2026-11-13 tools, plus 16 scout 2026-11-14 tools, plus 23 scout 2026-11-15 tools, plus 42 scout 2026-11-16 tools, plus 5 freshness 2026-11-16 tools, plus 125 scout 2026-11-17 tools, plus 122 scout 2026-11-18 tools, plus 200 scout 2026-11-21 tools, plus 198 scout 2026-11-22 tools, plus 259 scout 2026-11-30 tools, plus 258 scout 2026-11-30 part B tools, plus 103 scout 2026-12-01 tools, plus 120 scout 2026-12-05 tools (rating band 3.8+), plus 39 scout 2026-12-10 tools, plus 11 scout 2026-12-11 tools, plus 17 scout 2026-12-12 tools, plus 18 scout 2026-12-13 tools, plus 14 scout 2026-12-14 tools, plus 19 scout 2026-12-15 tools, plus 18 scout 2026-12-16 tools, plus 33 scout 2026-12-17 tools, plus 47 scout 2026-12-18 tools, plus 18 scout 2026-12-19 tools, plus 18 scout 2026-12-20 tools, plus 13 scout 2026-12-21 tools, plus 19 scout 2026-12-22 tools, plus 17 scout 2026-12-23 tools
     for (const task of catalog.tasks) {
       for (const budget of matchBudgets) {
         for (const skill of skills) {
