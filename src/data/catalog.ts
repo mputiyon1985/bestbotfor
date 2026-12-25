@@ -46,6 +46,7 @@ const SCOUTED_2026_12_21 = '2026-12-21'
 const SCOUTED_2026_12_22 = '2026-12-22'
 const SCOUTED_2026_12_23 = '2026-12-23'
 const SCOUTED_2026_12_24 = '2026-12-24'
+const SCOUTED_2026_12_25 = '2026-12-25'
 const FRESHNESS_2026_11_16 = '2026-11-16'
 const BACKLOG_BATCH_02 = '2026-10-25'
 const BACKLOG_BATCH_03 = '2026-10-25'
@@ -46581,6 +46582,178 @@ export const toolSeeds: ToolSeed[] = [
     skillLevel: 'beginner',
     platforms: ['Web'],
     lastVerifiedAt: SCOUTED_2026_12_24,
+    fits: [],
+    affiliate: none,
+  }),
+  // Bot scout 2026-12-25 (Product Hunt launches Dec 24, There’s An AI For That releases Dec 24 to 25 not covered by the Dec 24 batch). Unrated: no editorial score, pros or cons until Forge rubric review.
+  // Scout ratings stay in the comments and are not shown. Ratings above 3.9 are capped at 3.9. Unknowns stay unknown.
+  // Every tool in this batch uses the empty affiliate. Vendor that publishes a partner program and is not wired: Keepoe AI (in-house, 20% recurring). No tracking link is stored.
+  // No BestBotFor sponsorship is recorded.
+  // scout 2026-12-25 | category: Coding assistant | scout rating 3.8 (not shown) | launch: 2026-12-24 (Product Hunt) | pricing: Free, Apache 2.0. Bring your own model plan or key. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'n8n-werk',
+    addedAt: SCOUTED_2026_12_25,
+    name: 'n8n Werk',
+    vendor: 'n8n Labs',
+    url: 'https://github.com/n8n-io/werk',
+    allowedHosts: ['github.com'],
+    category: 'Coding assistant',
+    shortDesc: 'Open-source desktop workspace from n8n Labs for running coding agents side by side and giving repeat work to bots.',
+    longDesc:
+      'Werk is a desktop app from n8n Labs, separate from the n8n automation platform and from its personal agent, Nod. You run several coding agents in threads, hand recurring work to bots that start on a schedule or a trigger, and comment directly on the diagrams, prototypes and files they make. It works with a Claude or ChatGPT plan, an API key or a local model. The app is free under the Apache 2.0 license, and you pay your model provider. It is an early research preview for Macs with Apple silicon, so expect rough edges.',
+    pricingModel: 'free',
+    priceFromUsd: 0,
+    hasFreeTier: true,
+    skillLevel: 'pro',
+    platforms: ['macOS'],
+    lastVerifiedAt: SCOUTED_2026_12_25,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-25 | category: Voice | scout rating 3.6 (not shown) | launch: 2026-12-24 (Product Hunt) | pricing: Free, Apache 2.0. Bring your own Claude Code, Claude, Gemini or OpenAI access. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'fastdive',
+    addedAt: SCOUTED_2026_12_25,
+    name: 'Fastdive',
+    vendor: 'Velofy',
+    url: 'https://fastdive.velofy.co',
+    allowedHosts: ['fastdive.velofy.co'],
+    category: 'Voice',
+    shortDesc: 'Open-source voice assistant for Mac that looks at your screen when asked, clicks and types in apps, and talks back.',
+    longDesc:
+      'Fastdive is a voice assistant for Mac. You speak to it, and it can look at your screen when you ask, click and type in your apps, draw on the screen and answer out loud. It asks before it sends, pays or deletes anything. Speech is turned into text on the Mac, while screenshots and requests go to the AI provider you choose: Claude Code, or your own Claude, Gemini or OpenAI key. The app is free and open source. It needs macOS 26 on Apple silicon, and Apple has not notarized it, so macOS may warn you when you install it.',
+    pricingModel: 'free',
+    priceFromUsd: 0,
+    hasFreeTier: true,
+    skillLevel: 'intermediate',
+    platforms: ['macOS'],
+    lastVerifiedAt: SCOUTED_2026_12_25,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-25 | category: Research | scout rating 3.6 (not shown) | launch: 2026-12-24 (Product Hunt) | pricing: No free plan; 14-day trial. Starter $9/mo, Growth $24/mo, Scale $59/mo; yearly billing gives two months free. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'pandasees',
+    addedAt: SCOUTED_2026_12_25,
+    name: 'PandaSees',
+    vendor: 'PandaSees',
+    url: 'https://pandasees.com',
+    allowedHosts: ['pandasees.com'],
+    category: 'Research',
+    shortDesc: 'Web analytics with a chat that answers questions about your visitors, drop-offs and which channel brought each sale.',
+    longDesc:
+      'PandaSees is website analytics you can ask questions. You add one script to your site, then ask its chat about traffic, exits and visitor journeys in plain English. It can connect to Stripe or Dodo Payments with read-only access to link sales to the visits behind them, and it includes session replays and error monitoring. An MCP server lets coding agents read the same data. There is a 14-day trial with no card. Plans start at $9 a month for one website and 30,000 events.',
+    pricingModel: 'paid',
+    priceFromUsd: 9,
+    hasFreeTier: false,
+    skillLevel: 'beginner',
+    platforms: ['Web'],
+    lastVerifiedAt: SCOUTED_2026_12_25,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-25 | category: Video editing | scout rating 3.5 (not shown) | launch: 2026-12-24 (There’s An AI For That) | pricing: No free plan on the pricing page. Starter $19/mo, Creator $49/mo, Studio $129/mo; yearly billing costs 30% less. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'shorli',
+    addedAt: SCOUTED_2026_12_25,
+    name: 'Shorli',
+    vendor: 'Shorli',
+    url: 'https://shorli.io',
+    allowedHosts: ['shorli.io'],
+    category: 'Video editing',
+    shortDesc: 'Finds up to three highlights in a long recording and turns them into captioned clips for Shorts, Reels and TikTok.',
+    longDesc:
+      'Shorli cuts long videos into short ones. You upload a recording or paste a link to a supported video, and it picks up to three moments from the transcript, scores them, frames each cut and checks the captions for you to review. It can match extra footage from your own uploads, and it exports vertical, square and wide formats. You can watch demos and browse templates without paying, but making clips needs a plan. Plans start at $19 a month for 100 credits.',
+    pricingModel: 'paid',
+    priceFromUsd: 19,
+    hasFreeTier: false,
+    skillLevel: 'beginner',
+    platforms: ['Web'],
+    lastVerifiedAt: SCOUTED_2026_12_25,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-25 | category: Automation | scout rating 3.5 (not shown) | launch: 2026-12-24 (There’s An AI For That) | pricing: No free plan. Starter $25/mo (300 AI messages), Business $99/mo (1,250 AI messages, 7-day trial). | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'setterwise',
+    addedAt: SCOUTED_2026_12_25,
+    name: 'Setterwise',
+    vendor: 'Ronak Ventures',
+    url: 'https://www.setterwise.com',
+    allowedHosts: ['www.setterwise.com'],
+    category: 'Automation',
+    shortDesc: 'Answers Instagram comments and messages, asks leads your questions and books calls on your calendar inside the chat.',
+    longDesc:
+      'Setterwise is an appointment setter for people who sell through Instagram. It replies to keyword comments, story replies and direct messages, asks leads your questions one at a time in your tone, and books calls through Cal.com, Calendly or HighLevel without leaving the chat. It follows up with people who go quiet and passes the chat to you when it cannot answer. It needs an Instagram Business or Creator account. Plans start at $25 a month for 300 AI messages, and only the Business plan has a 7-day trial.',
+    pricingModel: 'paid',
+    priceFromUsd: 25,
+    hasFreeTier: false,
+    skillLevel: 'beginner',
+    platforms: ['Web'],
+    lastVerifiedAt: SCOUTED_2026_12_25,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-25 | category: Design | scout rating 3.6 (not shown) | launch: 2026-12-24 (There’s An AI For That) | pricing: 30 one-time starter credits for a limited number of new accounts; Starter $9.90/mo, Pro $29/mo, Studio $79/mo; 300-credit pack $9.90. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'astra-3d',
+    addedAt: SCOUTED_2026_12_25,
+    name: 'Astra 3D',
+    vendor: 'Astra 3D',
+    url: 'https://astra3d.ai',
+    allowedHosts: ['astra3d.ai'],
+    category: 'Design',
+    shortDesc: 'Turns photos or a text prompt into 3D models with a choice of nine engines, plus rigging and print-ready files.',
+    longDesc:
+      'Astra 3D makes 3D models in the browser from one to four photos or a written prompt. You choose from nine engines, including its own along with Tripo, Rodin, Hunyuan3D and Meshy models, then rig a character in one click or prepare the model for printing. Files download as GLB for tools such as Blender and Unity, or as STL for 3D printers. Some new accounts get a few starter credits, enough for about one model. Plans start at $9.90 a month for 450 credits, and one-time packs are available.',
+    pricingModel: 'paid',
+    priceFromUsd: 9.9,
+    hasFreeTier: false,
+    skillLevel: 'beginner',
+    platforms: ['Web'],
+    lastVerifiedAt: SCOUTED_2026_12_25,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-25 | category: AI video | scout rating 3.4 (not shown) | launch: 2026-12-24 (There’s An AI For That) | pricing: 5 sign-up credits; one-time packs from $9.90 for 300 credits. No subscription, no monthly price. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'christmas-ai',
+    addedAt: SCOUTED_2026_12_25,
+    name: 'Christmas AI',
+    vendor: 'Christmas AI',
+    url: 'https://christmas-ai.net',
+    allowedHosts: ['christmas-ai.net'],
+    category: 'AI video',
+    shortDesc: 'Makes personalized Santa videos and calls for kids, plus Christmas photos, cards, songs and party extras.',
+    longDesc:
+      'Christmas AI is a set of holiday tools in the browser. You can make a video of Santa speaking to a child by name, set up a phone call from Santa, add Santa to a photo of your living room, and create Christmas photos, cards and songs. The Secret Santa generator is free. Other tools use credits: new accounts get five, which is not enough for a video, and more are sold in one-time packs that do not expire. There is no subscription. The site does not say who runs it.',
+    pricingModel: 'paid',
+    priceFromUsd: null,
+    hasFreeTier: false,
+    skillLevel: 'beginner',
+    platforms: ['Web'],
+    lastVerifiedAt: SCOUTED_2026_12_25,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-25 | category: Writing | scout rating 3.3 (not shown) | launch: 2026-12-24 (There’s An AI For That) | pricing: Free allowance, size not stated; Basic $5/mo, Pro $10/mo, Unlimited $15/mo, shown with $60, $120 and $180 billed annually. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'keepoe-ai',
+    addedAt: SCOUTED_2026_12_25,
+    name: 'Keepoe AI',
+    vendor: 'DeepNail Limited',
+    url: 'https://www.keepoe.com',
+    allowedHosts: ['www.keepoe.com'],
+    category: 'Writing',
+    shortDesc: 'Rewrites AI drafts to sound more natural and shows AI-detector scores for the original and the new version side by side.',
+    longDesc:
+      'Keepoe AI rewrites text from tools such as ChatGPT and Claude so it reads more naturally, then lets you compare drafts and check them with an AI detector. It supports more than 30 languages and also has detectors for images and voices and a browser extension. You can try the rewriter free, though the site does not say how much is included. Plans start at $5 a month, billed annually. The site markets it as a way past AI detectors but also says no rewrite can guarantee that, so check your school or workplace rules first.',
+    pricingModel: 'paid',
+    priceFromUsd: 5,
+    hasFreeTier: false,
+    skillLevel: 'beginner',
+    platforms: ['Web'],
+    lastVerifiedAt: SCOUTED_2026_12_25,
     fits: [],
     affiliate: none,
   }),
