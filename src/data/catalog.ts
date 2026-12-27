@@ -48,6 +48,7 @@ const SCOUTED_2026_12_23 = '2026-12-23'
 const SCOUTED_2026_12_24 = '2026-12-24'
 const SCOUTED_2026_12_25 = '2026-12-25'
 const SCOUTED_2026_12_26 = '2026-12-26'
+const SCOUTED_2026_12_27 = '2026-12-27'
 const FRESHNESS_2026_11_16 = '2026-11-16'
 const BACKLOG_BATCH_02 = '2026-10-25'
 const BACKLOG_BATCH_03 = '2026-10-25'
@@ -46948,6 +46949,73 @@ export const toolSeeds: ToolSeed[] = [
     skillLevel: 'beginner',
     platforms: ['Web'],
     lastVerifiedAt: SCOUTED_2026_12_26,
+    fits: [],
+    affiliate: none,
+  }),
+  // Bot scout 2026-12-27 (Product Hunt and BetaList launches Dec 26, There’s An AI For That releases Dec 26 not covered by the Dec 26 batch). Unrated: no editorial score, pros or cons until Forge rubric review.
+  // Scout ratings stay in the comments and are not shown. Ratings above 3.9 are capped at 3.9. Unknowns stay unknown.
+  // Every tool in this batch uses the empty affiliate. No public partner program was found for a tool in this batch. No tracking link is stored.
+  // No BestBotFor sponsorship is recorded.
+  // scout 2026-12-27 | category: Chat assistant | scout rating 3.6 (not shown) | launch: 2026-12-26 (Product Hunt) | pricing: Free: 1 bot, 30 answers a month, no card. Pro $19/mo or $15/mo billed yearly; Business $79/mo or $63/mo billed yearly. Open beta. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'ozzybot',
+    addedAt: SCOUTED_2026_12_27,
+    name: 'Ozzybot',
+    vendor: 'El Mehdi El Kraimi',
+    url: 'https://ozzybot.com',
+    allowedHosts: ['ozzybot.com'],
+    category: 'Chat assistant',
+    shortDesc: 'Website chatbot for small businesses that answers visitors from your own pages and documents and shows the source.',
+    longDesc:
+      'Ozzybot adds a chat window to a business website. It reads your site and uploaded documents, answers visitor questions in English, French, Spanish or Arabic, and shows which page or file each answer came from. When it finds no source it says it does not know and lists the question, so you can add an answer. It can also collect contact details, book meetings and pass a chat to a person. It is in open beta. The free plan covers one bot and 30 answers a month, and Pro is $19 a month for three bots and 5,000 answers. It does not work on WhatsApp.',
+    pricingModel: 'freemium',
+    priceFromUsd: 19,
+    hasFreeTier: true,
+    skillLevel: 'beginner',
+    platforms: ['Web', 'API'],
+    lastVerifiedAt: SCOUTED_2026_12_27,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-27 | category: Images | scout rating 3.5 (not shown) | launch: 2026-12-26 (There’s An AI For That) | pricing: 1 free credit on sign-up, no refill. Plus $6/mo (100 credits), Pro $15/mo (270), Studio $49/mo (900). | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'outfitgen',
+    addedAt: SCOUTED_2026_12_27,
+    name: 'OutfitGen',
+    vendor: 'OutfitGen',
+    url: 'https://outfitgen.app',
+    allowedHosts: ['outfitgen.app'],
+    category: 'Images',
+    shortDesc: 'Changes the clothes in a photo from a written description or a picture of the garment.',
+    longDesc:
+      'OutfitGen edits a photo you already have. You upload a portrait, then describe an outfit or add a picture of a garment, and it shows the person wearing it. It can also change the pose or background, or restyle the picture as an illustration. Photos are sent to an outside service, fal.ai, to make the edit, and the terms ban intimate images made without consent. A new account gets one credit, enough for one edit, and it does not refill. Plans start at $6 a month for 100 credits, and unused credits do not roll over.',
+    pricingModel: 'paid',
+    priceFromUsd: 6,
+    hasFreeTier: false,
+    skillLevel: 'beginner',
+    platforms: ['Web'],
+    lastVerifiedAt: SCOUTED_2026_12_27,
+    fits: [],
+    affiliate: none,
+  }),
+  // scout 2026-12-27 | category: AI video | scout rating 3.6 (not shown) | launch: 2026-12-26 (BetaList) | pricing: 150 one-time sign-up credits. Monthly and yearly plans in euros, amounts not readable on the page. | affiliate not seeded. Sponsorship unknown.
+  tool({
+    slug: 'clipilot',
+    addedAt: SCOUTED_2026_12_27,
+    name: 'Clipilot',
+    vendor: 'Marlon Gobad',
+    url: 'https://clipilot.ai',
+    allowedHosts: ['clipilot.ai'],
+    category: 'AI video',
+    shortDesc: 'Makes video and image ads from a prompt, product link or picture, then schedules them to nine social platforms.',
+    longDesc:
+      'Clipilot helps small businesses and online shops make social media ads without a studio. You start from a prompt, a product link or an image, and it writes the hook and captions and creates a video ad, a presenter-style clip with an AI avatar, or an image ad. It can then schedule and post to nine platforms, including TikTok, Instagram and YouTube. Brand kits keep your logo, colors and tone, and it works in more than 25 languages. It uses outside video models such as Veo and Kling. New accounts get 150 credits once, and paid plans are priced in euros.',
+    pricingModel: 'paid',
+    priceFromUsd: null,
+    hasFreeTier: false,
+    skillLevel: 'beginner',
+    platforms: ['Web'],
+    lastVerifiedAt: SCOUTED_2026_12_27,
     fits: [],
     affiliate: none,
   }),
