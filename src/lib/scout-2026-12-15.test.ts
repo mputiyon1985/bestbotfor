@@ -51,10 +51,10 @@ describe('bot scout 2026-12-15', () => {
     expect(new Set(SLUGS).size).toBe(19)
     expect(toolSeeds.filter((tool) => SLUGS.includes(tool.slug as Slug))).toHaveLength(19)
     expect(new Set(toolSeeds.map((tool) => tool.slug)).size).toBe(toolSeeds.length)
-    expect(toolSeeds).toHaveLength(2185)
-    expect(toolSeeds.filter((tool) => !tool.unlisted)).toHaveLength(2181)
+    expect(toolSeeds).toHaveLength(2196)
+    expect(toolSeeds.filter((tool) => !tool.unlisted)).toHaveLength(2192)
     expect(toolSeeds.filter((tool) => tool.unlisted)).toHaveLength(4)
-    expect(unratedSlugs).toHaveLength(2073)
+    expect(unratedSlugs).toHaveLength(2084)
     for (const slug of SLUGS) {
       const tool = seed(slug)
       expect(tool.addedAt, slug).toBe(SCOUT)
