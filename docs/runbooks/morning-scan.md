@@ -31,7 +31,7 @@ What the scan does with them in the catalog PR:
 ## 3. Clean the rows
 
 1. **Duplicates.** Compare against the whole catalog by slug, name, and normalized URL. For shared hosts (GitHub, github.io and other free-hosting suffixes, app stores, Product Hunt) compare the full URL, not the domain. List skipped rows with the existing slug.
-2. **Off-brand or broken.** Skip anything that is not an AI tool, a dead URL (404), a marketplace of items, adult content, or a crypto pump. List each skip with the reason. Note look-alike names that are kept and why.
+2. **Off-brand or broken.** Skip anything that is not an AI tool, a dead URL (404), a marketplace of items, or a crypto pump. Leave out adult content (Mark, 2026-12-31): anything sexual or about porn, including apps for quitting porn, and products whose terms allow sexual content. Check the terms of any 18+ tool. List each skip with the reason. Note look-alike names that are kept and why.
 3. **Retired rows.** Skip rows the hand-off marks retired.
 4. **Category.** Use an existing tool category. Games is a task category, not a tool category: game builders are Game development, game chat is Chat assistant.
 5. **Near matches.** Keep separate products on separate domains as separate entries and say so in the PR.
