@@ -23,7 +23,6 @@ const SLUGS = [
   'zinn-ai-chat-agent',
   'graphon',
   'pinodub',
-  'tideout',
   'kdp-folio',
   'vidjoy',
   'pointsman',
@@ -46,14 +45,14 @@ function seed(slug: string) {
 }
 
 describe('bot scout 2026-12-20', () => {
-  it('adds 18 unique unrated tools and does not reuse a slug', () => {
-    expect(new Set(SLUGS).size).toBe(18)
-    expect(toolSeeds.filter((tool) => SLUGS.includes(tool.slug as Slug))).toHaveLength(18)
+  it('adds 17 unique unrated tools and does not reuse a slug', () => {
+    expect(new Set(SLUGS).size).toBe(17)
+    expect(toolSeeds.filter((tool) => SLUGS.includes(tool.slug as Slug))).toHaveLength(17)
     expect(new Set(toolSeeds.map((tool) => tool.slug)).size).toBe(toolSeeds.length)
-    expect(toolSeeds).toHaveLength(2187)
-    expect(toolSeeds.filter((tool) => !tool.unlisted)).toHaveLength(2183)
+    expect(toolSeeds).toHaveLength(2185)
+    expect(toolSeeds.filter((tool) => !tool.unlisted)).toHaveLength(2181)
     expect(toolSeeds.filter((tool) => tool.unlisted)).toHaveLength(4)
-    expect(unratedSlugs).toHaveLength(2075)
+    expect(unratedSlugs).toHaveLength(2073)
     for (const slug of SLUGS) {
       const tool = seed(slug)
       expect(tool.addedAt, slug).toBe(SCOUT)
@@ -90,7 +89,6 @@ describe('bot scout 2026-12-20', () => {
   'zinn-ai-chat-agent': 'Chat assistant',
   'graphon': 'Research',
   'pinodub': 'Voice',
-  'tideout': 'Chat assistant',
   'kdp-folio': 'Writing',
   'vidjoy': 'AI video',
   'pointsman': 'Development',
@@ -117,7 +115,6 @@ describe('bot scout 2026-12-20', () => {
   'zinn-ai-chat-agent': { pricingModel: 'paid', priceFromUsd: 29, hasFreeTier: false, label: '$29 and up' },
   'graphon': { pricingModel: 'freemium', priceFromUsd: 25, hasFreeTier: true, label: 'Free tier, then $25 and up' },
   'pinodub': { pricingModel: 'freemium', priceFromUsd: 5.99, hasFreeTier: true, label: 'Free tier, then $5.99 and up' },
-  'tideout': { pricingModel: 'freemium', priceFromUsd: null, hasFreeTier: true, label: 'Free tier, paid plans available' },
   'kdp-folio': { pricingModel: 'paid', priceFromUsd: 19, hasFreeTier: false, label: '$19 and up' },
   'vidjoy': { pricingModel: 'freemium', priceFromUsd: 20, hasFreeTier: true, label: 'Free tier, then $20 and up' },
   'pointsman': { pricingModel: 'paid', priceFromUsd: 30, hasFreeTier: false, label: '$30 and up' },
@@ -137,7 +134,6 @@ describe('bot scout 2026-12-20', () => {
   'zinn-ai-chat-agent': ['Web'],
   'graphon': ['API', 'Terminal'],
   'pinodub': ['Chrome'],
-  'tideout': ['Web'],
   'kdp-folio': ['Web'],
   'vidjoy': ['Web'],
   'pointsman': ['API'],
@@ -155,7 +151,7 @@ describe('bot scout 2026-12-20', () => {
       expect(tool.platforms, slug).toEqual(platforms[slug])
       expect(ANNUAL_BILLED_SLUGS.includes(slug as never), slug).toBe(false)
     }
-    for (const slug of ['helix-gtm', 'agentrail', 'needlevox', 'offhand', 'tideout'] as const) {
+    for (const slug of ['helix-gtm', 'agentrail', 'needlevox', 'offhand'] as const) {
       expect(seed(slug).longDesc + seed(slug).shortDesc, slug).not.toMatch(/\$\d/)
       expect(seed(slug).priceFromUsd, slug).toBeNull()
     }
