@@ -45159,27 +45159,6 @@ export const toolSeeds: ToolSeed[] = [
     fits: [],
     affiliate: none,
   }),
-  // scout 2026-12-20 | category: Chat assistant | scout rating 3.3 (not shown) | launch: 2026-12-19 (There’s An AI For That) | pricing: free tracking with 100 AI credits/mo, paid credits from $5, no monthly plan. TAAFT Q&A says its focus is porn use; the site itself speaks of urges in general. No explicit content. | affiliate not seeded. Sponsorship unknown.
-  tool({
-    slug: 'tideout',
-    addedAt: SCOUTED_2026_12_20,
-    name: 'Tideout',
-    vendor: 'Tideout',
-    url: 'https://tideout.chat',
-    allowedHosts: ['tideout.chat'],
-    category: 'Chat assistant',
-    shortDesc: 'An AI coach for quitting a habit or addiction that logs urges, asks follow-up questions and gives weekly reviews.',
-    longDesc:
-      'Tideout is an AI coach for adults who want to cut back on or quit a habit or addiction. You log urges and the moments you chose to pause, and the coach uses a summary of those logs to ask follow-up questions, spot time-of-day patterns and write a weekly review. It also has timers, a breathing break and optional anonymous accountability groups. Tracking is free after sign-in with monthly AI credits, and more credits are paid as you go.',
-    pricingModel: 'freemium',
-    priceFromUsd: null,
-    hasFreeTier: true,
-    skillLevel: 'beginner',
-    platforms: ['Web'],
-    lastVerifiedAt: SCOUTED_2026_12_20,
-    fits: [],
-    affiliate: none,
-  }),
   // scout 2026-12-20 | category: Writing | scout rating 3.5 (not shown) | launch: 2026-12-19 (There’s An AI For That) | pricing: free preview credits for 30 days (trial); Starter $19/mo, Author $45/mo, Studio $89/mo; annual = 10 months. | affiliate not seeded. Sponsorship unknown.
   tool({
     slug: 'kdp-folio',
