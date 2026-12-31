@@ -22,6 +22,14 @@ describe('lighthouse gate', () => {
     expect(performanceErrors('/result', [0.89, 0.89, 0.89], [0.89, 0.89, 0.89]).length).toBeGreaterThan(0)
   })
 
+  it('allows a gap of exactly 0.02 under main, and fails anything wider', () => {
+    // 0.99 - 0.97 and 0.98 - 0.96 are both 0.020000000000000018 in floating point.
+    expect(performanceErrors('/', [0.97, 0.97, 0.97], [0.99, 0.99, 0.99])).toEqual([])
+    expect(performanceErrors('/', [0.96, 0.96, 0.96], [0.98, 0.98, 0.98])).toEqual([])
+    expect(performanceErrors('/', [0.96, 0.96, 0.96], [0.99, 0.99, 0.99])).toHaveLength(1)
+    expect(performanceErrors('/', [0.965, 0.965, 0.965], [0.99, 0.99, 0.99])).toHaveLength(1)
+  })
+
   it('keeps the 229ms home TBT cap, a 250ms ceiling, and a match against a noisier main', () => {
     expect(median([275, 240, 250.5])).toBe(250.5)
     expect(homeTbtError([240, 240, 240], [240, 240, 240])).toBeNull()
