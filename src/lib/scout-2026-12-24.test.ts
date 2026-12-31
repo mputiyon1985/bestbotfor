@@ -14,7 +14,6 @@ const SLUGS = [
   'hnpeek',
   'imagetexteditor-io',
   'sonafold',
-  'sombra',
   'alloop',
   'clipbeat',
   'quicklegalcheck',
@@ -41,14 +40,14 @@ function seed(slug: string) {
 }
 
 describe('bot scout 2026-12-24', () => {
-  it('adds 13 unique unrated tools and does not reuse a slug', () => {
-    expect(new Set(SLUGS).size).toBe(13)
-    expect(toolSeeds.filter((tool) => SLUGS.includes(tool.slug as Slug))).toHaveLength(13)
+  it('adds 12 unique unrated tools and does not reuse a slug', () => {
+    expect(new Set(SLUGS).size).toBe(12)
+    expect(toolSeeds.filter((tool) => SLUGS.includes(tool.slug as Slug))).toHaveLength(12)
     expect(new Set(toolSeeds.map((tool) => tool.slug)).size).toBe(toolSeeds.length)
-    expect(toolSeeds).toHaveLength(2184)
-    expect(toolSeeds.filter((tool) => !tool.unlisted)).toHaveLength(2180)
+    expect(toolSeeds).toHaveLength(2182)
+    expect(toolSeeds.filter((tool) => !tool.unlisted)).toHaveLength(2178)
     expect(toolSeeds.filter((tool) => tool.unlisted)).toHaveLength(4)
-    expect(unratedSlugs).toHaveLength(2072)
+    expect(unratedSlugs).toHaveLength(2070)
     for (const slug of SLUGS) {
       const tool = seed(slug)
       expect(tool.addedAt, slug).toBe(SCOUT)
@@ -74,7 +73,6 @@ describe('bot scout 2026-12-24', () => {
       'hnpeek': 'Research',
       'imagetexteditor-io': 'Images',
       'sonafold': 'Music',
-      'sombra': 'Chat assistant',
       'alloop': 'Productivity',
       'clipbeat': 'AI video',
       'quicklegalcheck': 'Writing',
@@ -96,7 +94,6 @@ describe('bot scout 2026-12-24', () => {
       'hnpeek': { pricingModel: 'free', priceFromUsd: 0, hasFreeTier: true, label: 'Free' },
       'imagetexteditor-io': { pricingModel: 'freemium', priceFromUsd: 9.9, hasFreeTier: true, label: 'Free tier, then $9.90 and up' },
       'sonafold': { pricingModel: 'freemium', priceFromUsd: 9.9, hasFreeTier: true, label: 'Free tier, then $9.90 and up' },
-      'sombra': { pricingModel: 'paid', priceFromUsd: null, hasFreeTier: false, label: 'Paid' },
       'alloop': { pricingModel: 'freemium', priceFromUsd: null, hasFreeTier: true, label: 'Free tier, paid plans available' },
       'clipbeat': { pricingModel: 'paid', priceFromUsd: 9.99, hasFreeTier: false, label: '$9.99 and up' },
       'quicklegalcheck': { pricingModel: 'freemium', priceFromUsd: null, hasFreeTier: true, label: 'Free tier, paid plans available' },
@@ -111,7 +108,6 @@ describe('bot scout 2026-12-24', () => {
       'hnpeek': ['Web'],
       'imagetexteditor-io': ['Web'],
       'sonafold': ['Web'],
-      'sombra': ['Web'],
       'alloop': ['iOS', 'Android'],
       'clipbeat': ['Web'],
       'quicklegalcheck': ['Web'],
@@ -133,7 +129,7 @@ describe('bot scout 2026-12-24', () => {
       expect(tool.platforms, slug).toEqual(platforms[slug])
       expect(ANNUAL_BILLED_SLUGS.includes(slug as never), slug).toBe(false)
     }
-    for (const slug of ['sombra', 'alloop', 'quicklegalcheck', 'nanoapi', 'rizz-my-fit', 'rootscan', 'singing-pet'] as const) {
+    for (const slug of ['alloop', 'quicklegalcheck', 'nanoapi', 'rizz-my-fit', 'rootscan', 'singing-pet'] as const) {
       expect(seed(slug).longDesc + seed(slug).shortDesc, slug).not.toMatch(/\$\d/)
       expect(seed(slug).priceFromUsd, slug).toBeNull()
     }
