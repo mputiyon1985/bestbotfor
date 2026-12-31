@@ -21,6 +21,9 @@ export const PERFORMANCE_FLOOR = 0.9
 
 export const PERFORMANCE_DELTA = 0.02
 
+/** Absorbs floating-point error only, so a gap of exactly PERFORMANCE_DELTA passes. */
+const FLOAT_TOLERANCE = 1e-9
+
 /** Main pushes and the nightly run median this many samples per URL. */
 export const ABSOLUTE_SAMPLES = 5
 
@@ -98,7 +101,7 @@ export function performanceErrors(url: string, pr: number[], main: number[]): st
     if (prMedian < mainMedian) {
       errors.push(`${url} performance median ${prMedian.toFixed(2)} is below main ${mainMedian.toFixed(2)}`)
     }
-  } else if (mainMedian - prMedian > PERFORMANCE_DELTA) {
+  } else if (mainMedian - prMedian > PERFORMANCE_DELTA + FLOAT_TOLERANCE) {
     errors.push(
       `${url} performance median ${prMedian.toFixed(2)} is more than ${PERFORMANCE_DELTA} below main ${mainMedian.toFixed(2)}`,
     )
