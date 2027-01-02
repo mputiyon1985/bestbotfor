@@ -109,8 +109,8 @@ async function visitUnratedListedPage(page: Page, slug: string): Promise<void> {
 
 test('unrated tools hide the score and keep pros and cons', async ({ page }) => {
   test.setTimeout(UNRATED_WALK_TIMEOUT_MS)
-  expect(unratedSlugs).toHaveLength(2132)
-  expect(listedUnratedSlugs).toHaveLength(2128)
+  expect(unratedSlugs).toHaveLength(2142)
+  expect(listedUnratedSlugs).toHaveLength(2138)
 
   const extraPages: Page[] = []
   for (let lane = 1; lane < UNRATED_WALK_CONCURRENCY; lane += 1) extraPages.push(await page.context().newPage())
