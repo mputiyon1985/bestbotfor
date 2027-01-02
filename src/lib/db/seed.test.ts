@@ -384,7 +384,7 @@ describe('catalog seed', () => {
     const csvSlugSet = new Set(csvSlugs)
     const v1Slugs = new Set(editorialBySlug.keys())
     expect(ratingSeeds).toHaveLength(112)
-    expect(unratedSlugs).toHaveLength(2132)
+    expect(unratedSlugs).toHaveLength(2142)
     expect(rated).toEqual(csvSlugs)
     expect(new Set(rated)).toEqual(new Set(csvSlugs))
     expect(csvSlugs).toContain('cursor')
